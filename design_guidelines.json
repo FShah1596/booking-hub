@@ -1,0 +1,129 @@
+{
+  "theme": "light",
+  "design_philosophy": "Calm, clean, and warm. Designed to evoke trust, empathy, and a homely feel. Uses organic/earthy aesthetics with soft natural colors, avoiding clinical and stark vibes. It feels like a premium wellness retreat rather than a hospital.",
+  "typography": {
+    "headings": {
+      "family": "Cormorant Garamond, serif",
+      "weights": ["400", "600"],
+      "usage": "Use for all H1, H2, H3. Adds a human, elegant, and trustworthy touch.",
+      "styles": "tracking-tight leading-none"
+    },
+    "body": {
+      "family": "Manrope, sans-serif",
+      "weights": ["400", "500", "600"],
+      "usage": "Clean, highly readable geometric sans for paragraphs, labels, and forms.",
+      "styles": "leading-relaxed text-[#2D332A]"
+    },
+    "google_fonts_url": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Manrope:wght@400;500;600&display=swap"
+  },
+  "colors": {
+    "background_base": "#FDFBF7",
+    "surface": "#F5F2EA",
+    "primary_brand": "#8B957E",
+    "primary_light": "#A8B39B",
+    "accent_warm": "#C68A71",
+    "accent_warm_light": "#E8CFC1",
+    "text_primary": "#2D332A",
+    "text_secondary": "#5B6358",
+    "border": "#E2DCD0",
+    "rules": [
+      "No stark white (#FFFFFF) for main backgrounds; always use the bone-white base (#FDFBF7).",
+      "Use #C68A71 (Muted Terracotta) strictly for main Calls-to-Action (Booking buttons) to draw attention with warmth.",
+      "Use #8B957E (Sage) for subtle highlights, active states, and secondary buttons.",
+      "Never use pure black; use #2D332A (Deep Olive/Charcoal) for text to maintain the earthy harmony."
+    ]
+  },
+  "visual_enhancers": {
+    "shadows": "Very diffuse, ambient shadows. Example: shadow-[0_8px_30px_rgba(45,51,42,0.06)]. Avoid harsh drop shadows.",
+    "border_radius": "Use rounded-2xl or rounded-3xl for major containers (cards, images) to convey softness. Buttons should be pill-shaped (rounded-full).",
+    "textures": "Incorporate a very subtle SVG noise overlay on the hero or footer background to remove the 'digital' flatness, giving a tactile paper/organic feel.",
+    "glassmorphism": "For sticky headers or floating booking widgets: backdrop-blur-xl bg-[#FDFBF7]/80 border-b border-[#E2DCD0]/50."
+  },
+  "layouts_and_grids": {
+    "spacing": "Generous. Use p-8, p-12, or p-16 for sections. Breathing room is critical for a calming effect.",
+    "hero": "Asymmetrical layout. Soft left-aligned typography with a large, beautifully masked image of the clinic/physiotherapist on the right.",
+    "about_section": "Bento grid (Mode A: Asymmetrical). Overlap the physiotherapist's portrait with a small card highlighting a key philosophy or years of experience.",
+    "services_grid": "Mode B (High Density) but with soft surfaces. 3-column grid on desktop. Each service card should be flat with a soft hover lift (-translate-y-1).",
+    "certificates": "A horizontal scroll or masonry grid showing credentials, reinforcing trust without being overly corporate."
+  },
+  "motion_and_interactions": {
+    "scroll": "Use Lenis for smooth, momentum-based scrolling. It makes the site feel premium and intentional.",
+    "entrances": "Framer Motion for staggered fade-and-slide-up (y: 20, opacity: 0 -> 1) on scroll.",
+    "hover_states": "Buttons should have a slight scale (scale-105) and color darken. Cards should have a subtle shadow increase and lift.",
+    "accessibility": "Respect prefers-reduced-motion. Ensure focus rings are highly visible (focus:ring-2 focus:ring-[#C68A71])."
+  },
+  "accessibility": {
+    "contrast": "Ensure all text, especially #5B6358 on #F5F2EA, meets WCAG AA standards.",
+    "forms": "Floating labels or clear, static labels. Input borders must have contrast against the background.",
+    "testing": "All interactive elements MUST include a data-testid attribute (e.g., data-testid='book-appointment-btn')."
+  },
+  "media": {
+    "image_urls": {
+      "hero_clinic": {
+        "url": "https://images.unsplash.com/photo-1630835425197-50feeba99ecd?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MDV8MHwxfHNlYXJjaHwyfHx3YXJtJTIwY2xlYW4lMjBwaHlzaW90aGVyYXB5JTIwY2xpbmljJTIwaW50ZXJpb3J8ZW58MHx8fHwxNzgzNTQ0MDEzfDA&ixlib=rb-4.1.0&q=85",
+        "description": "Warm, clean physiotherapy clinic interior. Use in the hero section or background elements."
+      },
+      "physiotherapist_portrait": {
+        "url": "https://images.unsplash.com/photo-1592621385645-e41659e8aabe?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NjZ8MHwxfHNlYXJjaHwyfHxmZW1hbGUlMjBwaHlzaW90aGVyYXBpc3QlMjBzbWlsaW5nJTIwcGF0aWVudHxlbnwwfHx8fDE3ODM1NDQwMTN8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Smiling female professional. Use in the 'About Her / Story' section to build instant trust and warmth."
+      },
+      "patient_interaction": {
+        "url": "https://images.unsplash.com/photo-1765896387377-e293914d1e69?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NjZ8MHwxfHNlYXJjaHwzfHxmZW1hbGUlMjBwaHlzaW90aGVyYXBpc3QlMjBzbWlsaW5nJTIwcGF0aWVudHxlbnwwfHx8fDE3ODM1NDQwMTN8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Two women laughing/interacting indoors. Perfect for demonstrating empathetic patient care."
+      },
+      "certificate": {
+        "url": "https://images.pexels.com/photos/8112200/pexels-photo-8112200.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Framed diploma/certificate on a stylish desk. Use in the qualifications/trust section."
+      },
+      "awareness_insta_1": {
+        "url": "https://images.unsplash.com/photo-1683056255281-e52a141924f0?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NjZ8MHwxfHNlYXJjaHw0fHxzdHJldGNoaW5nJTIwZXhlcmNpc2UlMjB5b2dhJTIwc3BpbmV8ZW58MHx8fHwxNzgzNTQ0MDE4fDA&ixlib=rb-4.1.0&q=85",
+        "description": "People doing stretching exercises. Use in the Instagram awareness/education feed."
+      },
+      "awareness_insta_2": {
+        "url": "https://images.unsplash.com/photo-1552196527-bffef41ef674?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NjZ8MHwxfHNlYXJjaHwyfHxzdHJldGNoaW5nJTIwZXhlcmNpc2UlMjB5b2dhJTIwc3BpbmV8ZW58MHx8fHwxNzgzNTQ0MDE4fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Woman stretching arms. Use in the Instagram awareness/education feed."
+      }
+    },
+    "image_treatment": "Images should have soft rounded corners (rounded-2xl). Avoid harsh overlays; if an overlay is needed for text readability, use a gentle gradient (from-#FDFBF7 to-transparent) rather than a flat black overlay."
+  },
+  "component_guidelines": {
+    "libraries": {
+      "icons": "lucide-react (use stroke-width 1.5 for a delicate, premium feel)",
+      "animations": "framer-motion",
+      "forms": "shadcn/ui (Input, Select, Form, Calendar, Popover)",
+      "toasts": "sonner (Use for booking confirmations)",
+      "scrolling": "lenis"
+    },
+    "customization": {
+      "shadcn": "Strip away the default 'Vercel' tech aesthetic. Override Shadcn borders to use #E2DCD0. Set ring colors to #A8B39B. Give inputs a background of #F5F2EA with no border, and a subtle bottom border on focus.",
+      "buttons": "Do not use standard rectangle buttons. All buttons must be rounded-full with px-8 py-4 padding for a substantial, tactile feel."
+    }
+  },
+  "instructions_to_main_agent": [
+    "Prioritize optical alignment over geometric alignment. If a button has an icon, adjust padding to center visually.",
+    "Do not use generic centralized layouts (e.g., App { text-align: center }). Use asymmetrical left-aligned or grid-based structures to guide the eye.",
+    "Implement the 'Instagram Feed' as a staggered masonry or bento grid of images with hover overlays showing a 'heart' icon and text snippet, simulating an educational post.",
+    "The Booking Form is a critical conversion point. Make it feel like a gentle conversation rather than a rigid intake form. Use soft card backgrounds and generous spacing.",
+    "Apply 'data-testid' to all form inputs, submit buttons, and navigation links.",
+    "Never use generic placeholder images. Always use the curated URLs provided in the media section.",
+    "Do not use text sizes above text-6xl. Keep the scale elegant and readable.",
+    "Generate the frontend using .js files as instructed, not .tsx.",
+    "Ensure 'sonner' is used for toast notifications after a successful appointment booking."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "You tend to converge toward generic, 'on distribution' outputs. Avoid the 'AI slop' aesthetic. Create depth through layered design elements.",
+    "DO NOT use dark colors as gradients.",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy.",
+    "Use glass-morphism effects with backdrop filters (12-24px blur) where appropriate.",
+    "You MUST NOT apply universal transition (e.g., transition: all). Add transitions for specific properties.",
+    "You MUST NOT center align the app container. This disrupts the human natural reading flow.",
+    "Always use modern button styles (pill-shaped) with interaction animations & relevant colors.",
+    "NEVER use AI assistant Emoji characters (🤖🧠💭💡) for icons. Use lucide-react.",
+    "Every interaction needs micro-animations - hover states, transitions, entrance animations. Static = dead.",
+    "Use 2-3x more spacing than feels comfortable.",
+    "Main agent relies on these image URLs. Missing categories = main agent will use placeholder text which is FORBIDDEN.",
+    "Prioritize using pre-existing components from src/components/ui when applicable.",
+    "Use 'sonner' for toasts, located in /app/src/components/ui/sonner.js or similar."
+  ]
+}
