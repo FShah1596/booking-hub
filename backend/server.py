@@ -145,20 +145,21 @@ async def root():
 @api_router.post("/bookings", response_model=Booking)
 async def create_booking(payload: BookingCreate):
     booking = Booking(**payload.model_dump())
+    await db.bookings.insert_one(booking.model_dump())
 
     patient_ok = await _send(
         booking.email,
         f"Appointment request received — {CLINIC_NAME}",
         _patient_email_html(booking),
     )
-    doctor_ok = await _send(
+    await _send(
         DOCTOR_EMAIL,
         f"New appointment: {booking.name} ({booking.service})",
         _doctor_email_html(booking),
     )
-    booking.email_sent = patient_ok
-
-    await db.bookings.insert_one(booking.model_dump())
+    if patient_ok:
+        await db.bookings.update_one({"id": booking.id}, {"$set": {"email_sent": True}})
+        booking.email_sent = True
     return booking
 
 
