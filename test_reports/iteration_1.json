@@ -1,0 +1,36 @@
+{
+  "summary": "First test iteration for Coreacle Physio MVP. Both backend (7 pytest tests) and frontend (booking flow, validation, nav scroll) tested end-to-end. All critical flows work.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "Optional (doc-only): The review request refers to `nav-booking` and section id `testimonials`, but the code uses `nav-book-btn` (and no `nav-booking`) and section id `reviews`. Behavior is correct — the CTA scrolls to #booking — so this is only a documentation mismatch for future test agents."
+  ],
+  "critical_code_review_comments": [
+    "server.py: create_booking sends emails BEFORE persisting to DB (send + then insert). If insert_one fails, patient may already have received an email for a booking that was not stored. Consider inserting first, then sending emails, or wrapping in try/except with compensation.",
+    "server.py: `email_sent` reflects only patient email delivery; doctor_ok is computed but discarded. Not a bug for MVP but worth exposing if useful.",
+    "Booking.jsx: HTML5 `min={today}` on the date input causes browser-native validation to silently block submit when a past date is entered — no sonner toast fires. Consider a soft JS validation with a clearer message so users on mobile understand why nothing happens.",
+    "server.py: Contact route emails are fire-and-forget with no field on the returned ContactMessage indicating delivery status (unlike Booking.email_sent). Minor inconsistency.",
+    "Booking.jsx: On axios error, generic toast is shown but the error is not logged (no console.error). Adds difficulty to debugging on production."
+  ],
+  "updated_files": [
+    "/app/backend/tests/backend_test.py (new)"
+  ],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "test_credentials": "N/A - no auth. RESEND_API_KEY intentionally empty; email_sent=false is expected behavior.",
+  "seed_data_creation": "Created a handful of TEST_ prefixed bookings and contact messages via API during testing. No cleanup performed (no delete endpoint exists).",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Backend port 8001, external URL from REACT_APP_BACKEND_URL. Env date advanced to July 2026 in this preview — when picking preferred_date in booking form, use dates like 2026-12-15 to avoid HTML5 min-date validation blocking submit (native browser tooltip appears rather than a sonner toast). Nav testids: nav-about, nav-services, nav-certificates, nav-reviews, nav-awareness, nav-contact, plus nav-book-btn / mobile-book-btn (there is NO nav-booking testid). Section IDs: home, about, services, certificates, reviews (not testimonials), awareness, faq, booking, contact.",
+  "rca of the issue": "N/A - no bugs found. During UI testing my first attempt at valid-submit failed because I picked a date (2026-04-20) that was before the environment's current date (July 8, 2026), so the browser's built-in min-date validation blocked the axios POST. Re-ran with 2026-12-15 and the full flow worked (POST /api/bookings -> 200, booking-success rendered, form reset via booking-again-btn works)."
+}
