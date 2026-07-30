@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Phone } from "lucide-react";
 import { CLINIC } from "../data/content";
+import { handleNavClick } from "../lib/scroll";
 
 const links = [
   { label: "About", id: "about" },
@@ -35,6 +36,7 @@ export const Navbar = () => {
         <a
           data-testid="nav-logo"
           href="#home"
+          onClick={(e) => handleNavClick(e, "home")}
           className="flex flex-col items-start leading-tight"
         >
           <span className="font-serif-display text-2xl text-[#2D332A]">{CLINIC.brand}</span>
@@ -49,6 +51,7 @@ export const Navbar = () => {
               key={l.id}
               data-testid={`nav-${l.id}`}
               href={`#${l.id}`}
+              onClick={(e) => handleNavClick(e, l.id)}
               className="text-sm text-[#5B6358] hover:text-[#C68A71] transition-colors duration-200 relative group"
             >
               {l.label}
@@ -61,6 +64,7 @@ export const Navbar = () => {
           <a
             data-testid="nav-book-btn"
             href="#booking"
+            onClick={(e) => handleNavClick(e, "booking")}
             className="hidden sm:inline-flex items-center gap-2 rounded-full bg-[#C68A71] hover:bg-[#b3765d] text-[#FDFBF7] text-sm px-6 py-3 transition-[background-color,transform] duration-200 hover:scale-[1.03]"
           >
             Book Appointment
@@ -90,7 +94,7 @@ export const Navbar = () => {
                   key={l.id}
                   data-testid={`mobile-nav-${l.id}`}
                   href={`#${l.id}`}
-                  onClick={() => setOpen(false)}
+                  onClick={(e) => { handleNavClick(e, l.id); setOpen(false); }}
                   className="text-left text-[#5B6358] py-1"
                 >
                   {l.label}
@@ -105,7 +109,7 @@ export const Navbar = () => {
               <a
                 data-testid="mobile-book-btn"
                 href="#booking"
-                onClick={() => setOpen(false)}
+                onClick={(e) => { handleNavClick(e, "booking"); setOpen(false); }}
                 className="rounded-full bg-[#C68A71] text-[#FDFBF7] px-6 py-3 mt-2 text-center"
               >
                 Book Appointment

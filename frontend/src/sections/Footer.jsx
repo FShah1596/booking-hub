@@ -1,5 +1,6 @@
 import { Instagram, Phone, MapPin, Heart } from "lucide-react";
 import { CLINIC } from "../data/content";
+import { handleNavClick } from "../lib/scroll";
 
 export const Footer = () => {
   return (
@@ -20,6 +21,7 @@ export const Footer = () => {
             <div className="flex flex-col gap-2.5 text-sm">
               {["about", "services", "reviews", "awareness", "booking"].map((id) => (
                 <a key={id} href={`#${id}`}
+                  onClick={(e) => handleNavClick(e, id)}
                   data-testid={`footer-${id}`}
                   className="text-left text-[#FDFBF7]/80 hover:text-[#E8CFC1] transition-colors capitalize w-fit">
                   {id === "booking" ? "Book appointment" : id}

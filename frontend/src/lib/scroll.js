@@ -6,3 +6,15 @@ export const scrollToSection = (id) => {
   const top = el.getBoundingClientRect().top + window.pageYOffset - navOffset;
   window.scrollTo({ top, behavior: "smooth" });
 };
+
+// Anchor click enhancement: smooth-scroll via JS when possible,
+// while the native href="#id" remains a reliable fallback.
+export const handleNavClick = (e, id) => {
+  const el = document.getElementById(id);
+  if (!el) return;
+  e.preventDefault();
+  scrollToSection(id);
+  if (window.history && window.history.replaceState) {
+    window.history.replaceState(null, "", `#${id}`);
+  }
+};
