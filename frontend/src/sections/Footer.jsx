@@ -1,6 +1,5 @@
 import { Instagram, Phone, MapPin, Heart } from "lucide-react";
 import { CLINIC } from "../data/content";
-import { scrollToSection as scrollTo } from "../lib/scroll";
 
 export const Footer = () => {
   return (
@@ -20,11 +19,11 @@ export const Footer = () => {
             <p className="text-sm uppercase tracking-[0.2em] text-[#FDFBF7]/60 mb-4">Explore</p>
             <div className="flex flex-col gap-2.5 text-sm">
               {["about", "services", "reviews", "awareness", "booking"].map((id) => (
-                <button key={id} onClick={() => scrollTo(id)}
+                <a key={id} href={`#${id}`}
                   data-testid={`footer-${id}`}
                   className="text-left text-[#FDFBF7]/80 hover:text-[#E8CFC1] transition-colors capitalize w-fit">
                   {id === "booking" ? "Book appointment" : id}
-                </button>
+                </a>
               ))}
             </div>
           </div>

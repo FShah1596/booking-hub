@@ -115,24 +115,29 @@ export const CERTIFICATES = [
 
 export const TESTIMONIALS = [
   {
-    name: "Priya S.",
-    text: "Dr Kavya listened patiently and explained exactly what was wrong with my shoulder. Six weeks later I'm pain-free. She treats you like family.",
-    tag: "Frozen Shoulder",
+    name: "Pranita Pawar",
+    tag: "Spine Surgery Recovery",
+    text: "I had my spine surgery (Laminectomy and Discectomy) a month ago. I was advised by my surgeon to undergo physiotherapy for my spine recovery. Dr Kavya has been instrumental in getting me back to my independent self. I remember walking in very slow to her clinic on Day 1 and today after 5-6 sessions, I walk normally and have almost achieved independent stair climbing as well. I am highly grateful to the way she has treated me. I have not seen her once that she would rush me even if she has patients before and after, and somehow she has always been quite punctual. She has been encouraging and always has suggested and set goals with me to achieve functional independence so the surgery has been made worth doing. Thank you so much...",
   },
   {
-    name: "Rahul M.",
-    text: "After my knee surgery I was scared to move. Her calm, UK-trained approach and clear plan got me walking confidently again. Highly recommend.",
+    name: "Anita Shivalkar",
     tag: "Post-Surgical Rehab",
+    text: "I underwent spine surgery and initially did not undergo proper physiotherapy rehabilitation a month after the surgery. Although the surgery was successful, I started experiencing low back pain about two months later, which began affecting my daily activities and confidence in movement. I then consulted Dr. Kavya for post-surgical rehabilitation. From the very first session, she thoroughly assessed my condition, explained the possible reasons for my pain, and guided me through a structured rehabilitation program. To my surprise, after just two sessions, I experienced nearly 90% relief in my symptoms. What impressed me most was her ability to calm me down, help me understand how I could get better and provide targeted exercises and treatment rather than just temporary pain relief. Her expertise, clear explanations, and professional approach made me feel reassured throughout the process. I highly recommend Dr. Kavya to anyone recovering from spine surgery or dealing with persistent back pain. My experience has shown me how important proper physiotherapy rehabilitation is after surgery, and I am grateful for the significant improvement I achieved in such a short time.",
   },
   {
-    name: "Aisha K.",
-    text: "Her clinical Pilates sessions completely changed my posture and ended years of desk-related neck pain. Genuine, knowledgeable, never rushed.",
-    tag: "Clinical Pilates",
+    name: "Shruti Parekh",
+    tag: "Geriatric Care",
+    text: "My mother has been taking physiotherapy sessions with Dr. Kavya Parekh for her varicose veins and leg strength issues, and the improvement we've seen within just three sessions has been very encouraging. She was experiencing discomfort and weakness in her legs, but with structured exercises and careful guidance, we can already notice better strength and overall comfort. What truly stands out is her patient and gentle approach. An added bonus is that she provides written exercises and instructions in Gujarati for patients who are more comfortable with the language. This small but thoughtful gesture makes it much easier for elderly patients to follow their routine correctly at home. We're grateful for the positive results and would highly recommend her.",
   },
   {
-    name: "Vikram D.",
-    text: "What sets her apart is trust. She never over-treats — only what you actually need. My back pain hasn't returned in months.",
-    tag: "Back Pain",
+    name: "Ketan Ladgaonkar",
+    tag: "Knee & Back Pain",
+    text: "Two people me and my mother are grateful for - Dr. Kavya and her other past patient (who happens to be my friend) who recommended I take my mother to her. My mother had been struggling with knee and low back issues for almost three years, which had limited her mobility and left her feeling demotivated. With Dr. Kavya's constant encouragement and clear explanations of why each part of the treatment plan was included, my mom has made a remarkable recovery. She treated my mother like hers, even light-heartedly scolded her when she did not stick to her advice. She is now 90% better and hopefully more in the next couple of sessions! We need more physios like her in India. Thanks Dr Kavya..",
+  },
+  {
+    name: "Smitesh Sheth",
+    tag: "Chronic Pain",
+    text: "Dr Kavya is extraordinary. No two words about the judgement of Dr Kavya. Have personally experienced it since last 6 to 7 sessions. Her approach is sharp, logical & addresses the core problematic area because of her international experience & exposure. I have been able to address my decade long issue under her guidance. Would 100% recommend Dr to whosoever needs a treatment in the area she specialises in.",
   },
 ];
 

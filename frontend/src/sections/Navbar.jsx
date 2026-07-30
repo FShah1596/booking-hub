@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Phone } from "lucide-react";
 import { CLINIC } from "../data/content";
-import { scrollToSection } from "../lib/scroll";
 
 const links = [
   { label: "About", id: "about" },
@@ -12,8 +11,6 @@ const links = [
   { label: "Learn", id: "awareness" },
   { label: "Contact", id: "contact" },
 ];
-
-const scrollTo = (id) => scrollToSection(id);
 
 export const Navbar = () => {
   const [open, setOpen] = useState(false);
@@ -35,43 +32,44 @@ export const Navbar = () => {
       }`}
     >
       <nav className="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
-        <button
+        <a
           data-testid="nav-logo"
-          onClick={() => scrollTo("home")}
+          href="#home"
           className="flex flex-col items-start leading-tight"
         >
           <span className="font-serif-display text-2xl text-[#2D332A]">{CLINIC.brand}</span>
           <span className="text-[11px] tracking-[0.2em] uppercase text-[#8B957E]">
             {CLINIC.doctor}
           </span>
-        </button>
+        </a>
 
         <div className="hidden lg:flex items-center gap-9">
           {links.map((l) => (
-            <button
+            <a
               key={l.id}
               data-testid={`nav-${l.id}`}
-              onClick={() => scrollTo(l.id)}
+              href={`#${l.id}`}
               className="text-sm text-[#5B6358] hover:text-[#C68A71] transition-colors duration-200 relative group"
             >
               {l.label}
               <span className="absolute -bottom-1 left-0 w-0 h-px bg-[#C68A71] group-hover:w-full transition-[width] duration-300" />
-            </button>
+            </a>
           ))}
         </div>
 
         <div className="flex items-center gap-3">
-          <button
+          <a
             data-testid="nav-book-btn"
-            onClick={() => scrollTo("booking")}
+            href="#booking"
             className="hidden sm:inline-flex items-center gap-2 rounded-full bg-[#C68A71] hover:bg-[#b3765d] text-[#FDFBF7] text-sm px-6 py-3 transition-[background-color,transform] duration-200 hover:scale-[1.03]"
           >
             Book Appointment
-          </button>
+          </a>
           <button
             data-testid="mobile-menu-toggle"
             className="lg:hidden text-[#2D332A]"
             onClick={() => setOpen(!open)}
+            aria-label="Toggle menu"
           >
             {open ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -88,17 +86,15 @@ export const Navbar = () => {
           >
             <div className="px-5 py-6 flex flex-col gap-4">
               {links.map((l) => (
-                <button
+                <a
                   key={l.id}
                   data-testid={`mobile-nav-${l.id}`}
-                  onClick={() => {
-                    scrollTo(l.id);
-                    setOpen(false);
-                  }}
+                  href={`#${l.id}`}
+                  onClick={() => setOpen(false)}
                   className="text-left text-[#5B6358] py-1"
                 >
                   {l.label}
-                </button>
+                </a>
               ))}
               <a
                 href={`tel:${CLINIC.phoneRaw}`}
@@ -106,16 +102,14 @@ export const Navbar = () => {
               >
                 <Phone size={16} /> {CLINIC.phone}
               </a>
-              <button
+              <a
                 data-testid="mobile-book-btn"
-                onClick={() => {
-                  scrollTo("booking");
-                  setOpen(false);
-                }}
-                className="rounded-full bg-[#C68A71] text-[#FDFBF7] px-6 py-3 mt-2"
+                href="#booking"
+                onClick={() => setOpen(false)}
+                className="rounded-full bg-[#C68A71] text-[#FDFBF7] px-6 py-3 mt-2 text-center"
               >
                 Book Appointment
-              </button>
+              </a>
             </div>
           </motion.div>
         )}

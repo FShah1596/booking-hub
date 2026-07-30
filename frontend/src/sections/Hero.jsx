@@ -1,7 +1,6 @@
 import { motion } from "framer-motion";
 import { Star, MapPin, ArrowRight, Instagram } from "lucide-react";
 import { CLINIC, IMAGES } from "../data/content";
-import { scrollToSection as scrollTo } from "../lib/scroll";
 
 export const Hero = () => {
   return (
@@ -36,21 +35,21 @@ export const Hero = () => {
           </p>
 
           <div className="mt-9 flex flex-col sm:flex-row gap-4">
-            <button
+            <a
               data-testid="hero-book-btn"
-              onClick={() => scrollTo("booking")}
+              href="#booking"
               className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#C68A71] hover:bg-[#b3765d] text-[#FDFBF7] px-8 py-4 transition-[background-color,transform] duration-200 hover:scale-[1.03]"
             >
               Book Your Appointment
               <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" strokeWidth={1.5} />
-            </button>
-            <button
+            </a>
+            <a
               data-testid="hero-services-btn"
-              onClick={() => scrollTo("services")}
+              href="#services"
               className="inline-flex items-center justify-center rounded-full bg-transparent border border-[#8B957E] text-[#2D332A] px-8 py-4 hover:bg-[#F5F2EA] transition-colors duration-200"
             >
               Explore Treatments
-            </button>
+            </a>
           </div>
 
           <div className="mt-10 flex items-center gap-6 text-sm text-[#5B6358]">
