@@ -3,6 +3,10 @@ export const scrollToSection = (id) => {
   const el = document.getElementById(id);
   if (!el) return;
   const navOffset = 88;
+  if (window.__lenis) {
+    window.__lenis.scrollTo(el, { offset: -navOffset, duration: 1.3 });
+    return;
+  }
   const top = el.getBoundingClientRect().top + window.pageYOffset - navOffset;
   window.scrollTo({ top, behavior: "smooth" });
 };

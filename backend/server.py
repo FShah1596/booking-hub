@@ -10,7 +10,9 @@ from pydantic import BaseModel, Field, EmailStr, ConfigDict
 from typing import List, Optional
 import uuid
 from datetime import datetime, timezone
-import resend
+import smtplib
+from email.mime.text import MIMEText
+from email.mime.multipart import MIMEMultipart
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -19,13 +21,13 @@ mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
-RESEND_API_KEY = os.environ.get('RESEND_API_KEY', '')
-SENDER_EMAIL = os.environ.get('SENDER_EMAIL', 'onboarding@resend.dev')
+SMTP_HOST = os.environ.get('SMTP_HOST', 'smtp.gmail.com')
+SMTP_PORT = int(os.environ.get('SMTP_PORT', '587'))
+SMTP_USERNAME = os.environ.get('SMTP_USERNAME', '')
+SMTP_PASSWORD = os.environ.get('SMTP_PASSWORD', '')
+SENDER_NAME = os.environ.get('SENDER_NAME', 'Coreacle Physio')
 DOCTOR_EMAIL = os.environ.get('DOCTOR_EMAIL', '')
 CLINIC_NAME = os.environ.get('CLINIC_NAME', 'Coreacle Physio')
-
-if RESEND_API_KEY:
-    resend.api_key = RESEND_API_KEY
 
 app = FastAPI()
 api_router = APIRouter(prefix="/api")
@@ -123,13 +125,25 @@ def _doctor_email_html(b: Booking) -> str:
     """
 
 
+def _send_sync(to_email: str, subject: str, html: str) -> bool:
+    msg = MIMEMultipart("alternative")
+    msg["Subject"] = subject
+    msg["From"] = f"{SENDER_NAME} <{SMTP_USERNAME}>"
+    msg["To"] = to_email
+    msg.attach(MIMEText(html, "html"))
+    with smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=20) as server:
+        server.starttls()
+        server.login(SMTP_USERNAME, SMTP_PASSWORD)
+        server.sendmail(SMTP_USERNAME, [to_email], msg.as_string())
+    return True
+
+
 async def _send(to_email: str, subject: str, html: str) -> bool:
-    if not RESEND_API_KEY or not to_email:
-        logger.warning("Resend not configured or recipient missing; skipping email to %s", to_email)
+    if not SMTP_USERNAME or not SMTP_PASSWORD or not to_email:
+        logger.warning("SMTP not configured or recipient missing; skipping email to %s", to_email)
         return False
     try:
-        params = {"from": SENDER_EMAIL, "to": [to_email], "subject": subject, "html": html}
-        await asyncio.to_thread(resend.Emails.send, params)
+        await asyncio.to_thread(_send_sync, to_email, subject, html)
         return True
     except Exception as e:
         logger.error("Failed to send email to %s: %s", to_email, str(e))

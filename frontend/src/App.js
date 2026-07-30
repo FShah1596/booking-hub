@@ -1,10 +1,13 @@
 import "@/App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Toaster } from "@/components/ui/sonner";
+import { SmoothScroll } from "@/components/SmoothScroll";
 import { Navbar } from "@/sections/Navbar";
 import { Hero } from "@/sections/Hero";
 import { CredentialsBar } from "@/sections/CredentialsBar";
 import { About } from "@/sections/About";
+import { Manifesto } from "@/sections/Manifesto";
+import { StatementMarquee } from "@/sections/StatementMarquee";
 import { Services } from "@/sections/Services";
 import { Certificates } from "@/sections/Certificates";
 import { Testimonials } from "@/sections/Testimonials";
@@ -21,6 +24,8 @@ const Home = () => (
       <Hero />
       <CredentialsBar />
       <About />
+      <Manifesto />
+      <StatementMarquee />
       <Services />
       <Certificates />
       <Testimonials />
@@ -36,11 +41,13 @@ const Home = () => (
 function App() {
   return (
     <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />} />
-        </Routes>
-      </BrowserRouter>
+      <SmoothScroll>
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<Home />} />
+          </Routes>
+        </BrowserRouter>
+      </SmoothScroll>
       <Toaster position="top-center" richColors />
     </div>
   );

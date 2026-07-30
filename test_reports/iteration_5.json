@@ -1,0 +1,23 @@
+{
+  "summary": "Regression test after Gmail SMTP swap + Lenis smooth-scroll + new motion sections (Manifesto, StatementMarquee, kinetic Hero). Backend: 7/7 pytest cases pass. Frontend: booking flow (name/phone/email/service Select/date/time Select/mode Select/concern/submit) completes with booking-success visible and success toast. Reviews modal opens with 'Laminectomy and Discectomy' text and closes cleanly. New Manifesto section (#approach) shows numbered chapters 01-04 with Listen/Assess/Restore/Sustain on dark background. StatementMarquee shows all 4 phrases. Zero console errors. Lenis did NOT block form inputs, shadcn Select dropdowns, or the reviews Dialog.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "server.py _send_sync: SMTP starttls+login+sendmail uses timeout=20s but no explicit handling for AUTH failures vs network failures — currently all bundled as generic Exception. Fine for MVP; consider distinguishing SMTPAuthenticationError for clearer logs.",
+    "Booking create: If patient email send succeeds but doctor email fails, only patient success flag is captured. Acceptable given single email_sent flag semantics.",
+    "SmoothScroll (Lenis) correctly gates on prefers-reduced-motion and modal interactions work — no observed blocking."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "100% (7/7)", "frontend": "100% (booking + modal + new sections + 0 console errors)"},
+  "test_credentials": "None — no auth in this app.",
+  "seed_data_creation": "Created TEST_ prefixed booking + contact rows via pytest; safe test data.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend endpoints: /api/ (health), /api/bookings (POST/GET), /api/contact (POST). SMTP_PASSWORD intentionally empty -> email_sent=false expected. Frontend booking form uses shadcn Select components for service/time/mode; use force=True click and short wait after opening dropdown before clicking [role='option']. Manifesto section id='approach' (not 'manifesto'). All new motion sections render without breaking layout at 1920x800.",
+  "rca of the issue": "N/A — no bugs found."
+}
