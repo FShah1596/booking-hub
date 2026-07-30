@@ -6,6 +6,7 @@ import {
   DialogContent,
   DialogHeader,
   DialogTitle,
+  DialogDescription,
   DialogTrigger,
 } from "../components/ui/dialog";
 import { TESTIMONIALS, CLINIC } from "../data/content";
@@ -64,6 +65,9 @@ const TestimonialCard = ({ t, index }) => {
                   </span>
                 </span>
               </DialogTitle>
+              <DialogDescription className="sr-only">
+                Full patient review from {t.name}
+              </DialogDescription>
             </DialogHeader>
             <div className="flex gap-0.5 mt-1">
               {[...Array(5)].map((_, i) => (
