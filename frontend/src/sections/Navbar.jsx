@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Phone } from "lucide-react";
 import { CLINIC } from "../data/content";
+import { scrollToSection } from "../lib/scroll";
 
 const links = [
   { label: "About", id: "about" },
@@ -12,10 +13,7 @@ const links = [
   { label: "Contact", id: "contact" },
 ];
 
-const scrollTo = (id) => {
-  const el = document.getElementById(id);
-  if (el) el.scrollIntoView({ behavior: "smooth" });
-};
+const scrollTo = (id) => scrollToSection(id);
 
 export const Navbar = () => {
   const [open, setOpen] = useState(false);

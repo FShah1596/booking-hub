@@ -1,7 +1,6 @@
 import { Instagram, Phone, MapPin, Heart } from "lucide-react";
 import { CLINIC } from "../data/content";
-
-const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+import { scrollToSection as scrollTo } from "../lib/scroll";
 
 export const Footer = () => {
   return (

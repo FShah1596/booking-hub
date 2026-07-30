@@ -1,8 +1,7 @@
 import { motion } from "framer-motion";
 import { Star, MapPin, ArrowRight, Instagram } from "lucide-react";
 import { CLINIC, IMAGES } from "../data/content";
-
-const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+import { scrollToSection as scrollTo } from "../lib/scroll";
 
 export const Hero = () => {
   return (
@@ -18,9 +17,9 @@ export const Hero = () => {
           transition={{ duration: 0.7, ease: "easeOut" }}
         >
           <div className="inline-flex items-center gap-2 rounded-full bg-[#F5F2EA] border border-[#E2DCD0] px-4 py-2 mb-7">
-            <Star size={15} className="text-[#C68A71] fill-[#C68A71]" strokeWidth={1.5} />
+            <Star size={15} className="text-[#B08968] fill-[#B08968]" strokeWidth={1.5} />
             <span className="text-sm text-[#5B6358]">
-              Rated {CLINIC.rating} · Trusted by patients in Ghatkopar
+              Rated {CLINIC.rating} · UK-trained · Trusted in Ghatkopar
             </span>
           </div>
 
@@ -30,9 +29,10 @@ export const Hero = () => {
           </h1>
 
           <p className="mt-6 text-base sm:text-lg text-[#5B6358] leading-relaxed max-w-xl">
-            I'm {CLINIC.doctor}. I believe healing begins with being truly heard.
-            From nagging back pain to post-surgery recovery, I create calm, personalised
-            care plans — never rushed, never over-treated.
+            I'm {CLINIC.doctor} — a former NHS London physiotherapist with an MSc in Advanced
+            Physiotherapy (UK) and certified in Clinical Pilates. From nagging back pain to
+            post-surgery recovery, I create calm, personalised care plans — never rushed,
+            never over-treated.
           </p>
 
           <div className="mt-9 flex flex-col sm:flex-row gap-4">
@@ -88,9 +88,9 @@ export const Hero = () => {
             transition={{ delay: 0.5 }}
             className="absolute -bottom-6 -left-4 sm:left-6 bg-[#FDFBF7] rounded-2xl p-5 shadow-[0_12px_40px_rgba(45,51,42,0.1)] border border-[#E2DCD0] max-w-[230px]"
           >
-            <p className="font-serif-display text-3xl text-[#8B957E]">10+ yrs</p>
+            <p className="font-serif-display text-3xl text-[#8B957E]">{CLINIC.experience} yrs</p>
             <p className="text-sm text-[#5B6358] mt-1">
-              of hands-on care, thousands of patients moving pain-free.
+              of UK & India clinical experience, helping patients move pain-free.
             </p>
           </motion.div>
         </motion.div>

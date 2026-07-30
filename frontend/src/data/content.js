@@ -2,11 +2,13 @@
 export const CLINIC = {
   brand: "Coreacle Physio",
   doctor: "Dr Kavya Parekh",
-  credential: "PT — Consultant Physiotherapist",
+  credential: "PT · MSc Advanced Physiotherapy (UK)",
+  headline: "UK-trained. HCPC licensed. Former NHS London physiotherapist.",
   tagline: "Move better. Heal gently. Live fully.",
   phone: "+91 80974 85556",
   phoneRaw: "+918097485556",
   rating: "5.0",
+  experience: "5+",
   address:
     "Shop 7, Navratna, near Ramleela Ground, opp. BMC School, Maneklal Estate, Ghatkopar West, Mumbai, Maharashtra 400086",
   hours: "Mon – Sat · Opens 10:00 AM",
@@ -15,6 +17,15 @@ export const CLINIC = {
   mapsUrl:
     "https://www.google.com/maps/place/Dr+Kavya+Parekh+(PT)/@19.0898932,72.8999399,17z",
 };
+
+// Short prestige badges shown in the trust bar
+export const CREDENTIAL_BADGES = [
+  "Former NHS London Physiotherapist",
+  "MSc Advanced Physiotherapy — UK",
+  "HCPC Licensed (UK)",
+  "Certified Pilates Instructor — APPI, UK",
+  "5+ Years of Clinical Experience",
+];
 
 export const IMAGES = {
   hero: "https://images.unsplash.com/photo-1630835425197-50feeba99ecd?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400",
@@ -33,41 +44,73 @@ export const IMAGES = {
 export const SERVICES = [
   {
     icon: "HandHeart",
-    title: "Manual Therapy",
-    desc: "Hands-on mobilisation and soft-tissue techniques to relieve pain and restore movement.",
+    title: "Advanced Manual Therapy",
+    desc: "Precise, hands-on mobilisation to release stiffness, calm pain and restore natural movement.",
   },
   {
-    icon: "Activity",
-    title: "Back & Neck Pain Care",
-    desc: "Targeted assessment and correction for posture-related and chronic spinal pain.",
+    icon: "Flower2",
+    title: "Clinical Pilates (APPI, UK)",
+    desc: "Guided, rehab-focused Pilates to rebuild core stability, control and long-term strength.",
   },
   {
-    icon: "Bone",
-    title: "Post-Surgical Rehab",
-    desc: "Structured recovery programs after orthopaedic surgery to rebuild strength safely.",
+    icon: "Syringe",
+    title: "Dry Needling (CDNT)",
+    desc: "Certified needling to deactivate stubborn trigger points and relieve deep muscular pain.",
+  },
+  {
+    icon: "Ribbon",
+    title: "Kinesio Taping (CKTP)",
+    desc: "Certified taping techniques to support joints, reduce swelling and aid safe recovery.",
+  },
+  {
+    icon: "Wind",
+    title: "Cupping Therapy",
+    desc: "Gentle myofascial cupping to improve circulation and ease tension in tight tissues.",
   },
   {
     icon: "Dumbbell",
     title: "Sports Injury Rehab",
-    desc: "Return-to-play rehabilitation for sprains, strains and overuse injuries.",
+    desc: "Evidence-based return-to-play programs for sprains, strains and overuse injuries.",
+  },
+  {
+    icon: "Bone",
+    title: "Ortho & Post-Surgical Rehab",
+    desc: "Structured recovery after orthopaedic surgery to rebuild strength safely and confidently.",
   },
   {
     icon: "Brain",
     title: "Neuro Physiotherapy",
-    desc: "Gentle, goal-based therapy for neurological conditions and balance retraining.",
+    desc: "Goal-based therapy and balance retraining for neurological conditions.",
+  },
+  {
+    icon: "Activity",
+    title: "Back & Neck Pain Care",
+    desc: "Root-cause assessment and correction for posture-related and chronic spinal pain.",
+  },
+  {
+    icon: "PersonStanding",
+    title: "Ergonomics & Posture",
+    desc: "Practical guidance for desk workers to protect the spine and prevent recurring pain.",
+  },
+  {
+    icon: "HeartPulse",
+    title: "Women's Health Physio",
+    desc: "Sensitive, personalised care for pre/post-natal recovery and pelvic health.",
   },
   {
     icon: "Video",
     title: "Home & Virtual Visits",
-    desc: "Personalised care in the comfort of your home or over a guided video consultation.",
+    desc: "The same expert care in the comfort of your home or via a guided video consultation.",
   },
 ];
 
 export const CERTIFICATES = [
-  { title: "Bachelor of Physiotherapy (BPT)", org: "Maharashtra University of Health Sciences" },
-  { title: "Certified Manual Therapist", org: "Advanced Manual Therapy Program" },
-  { title: "Dry Needling Certification", org: "Clinical Dry Needling Institute" },
-  { title: "Sports Rehabilitation Specialist", org: "Sports Physiotherapy Council" },
+  { title: "MSc Advanced Physiotherapy", org: "United Kingdom" },
+  { title: "Licensed HCPC Physiotherapist", org: "Health & Care Professions Council, UK" },
+  { title: "Former Physiotherapist — NHS London", org: "National Health Service, UK" },
+  { title: "BPTH", org: "Maharashtra University of Health Sciences (MUHS)" },
+  { title: "Certified Pilates Instructor", org: "APPI, United Kingdom" },
+  { title: "MOTPT · CKTP · CDNT", org: "Manual Therapy · Kinesio Taping · Dry Needling" },
 ];
 
 export const TESTIMONIALS = [
@@ -78,13 +121,13 @@ export const TESTIMONIALS = [
   },
   {
     name: "Rahul M.",
-    text: "After my knee surgery I was scared to move. Her calm approach and clear plan got me walking confidently again. Highly recommend.",
+    text: "After my knee surgery I was scared to move. Her calm, UK-trained approach and clear plan got me walking confidently again. Highly recommend.",
     tag: "Post-Surgical Rehab",
   },
   {
     name: "Aisha K.",
-    text: "The virtual sessions were surprisingly effective for my neck pain from desk work. Genuine, knowledgeable and never rushed.",
-    tag: "Neck Pain",
+    text: "Her clinical Pilates sessions completely changed my posture and ended years of desk-related neck pain. Genuine, knowledgeable, never rushed.",
+    tag: "Clinical Pilates",
   },
   {
     name: "Vikram D.",
@@ -121,11 +164,11 @@ export const FAQS = [
   },
   {
     q: "What should I expect in the first session?",
-    a: "A thorough assessment where we listen to your history, examine the area of concern, and explain a clear treatment plan — no rushing.",
+    a: "A thorough, unhurried assessment where we listen to your history, examine the area of concern, and explain a clear treatment plan.",
   },
   {
-    q: "Do you offer home visits?",
-    a: "Yes. Home visits within Ghatkopar and guided virtual consultations are available for those who can't travel.",
+    q: "Do you offer clinical Pilates and home visits?",
+    a: "Yes. As an APPI (UK) certified instructor, rehab-focused Pilates is available, along with home visits in Ghatkopar and guided virtual consultations.",
   },
   {
     q: "How many sessions will I need?",

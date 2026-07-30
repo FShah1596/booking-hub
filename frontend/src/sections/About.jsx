@@ -39,14 +39,16 @@ export const About = () => {
             Healing built on trust, not haste
           </h2>
           <p className="mt-6 text-[#5B6358] leading-relaxed">
-            For over a decade I've helped people move without fear of pain. I've seen how often
-            recovery stalls simply because someone wasn't listened to. That's why my practice is
-            different — unhurried assessments, honest advice, and treatment plans shaped entirely
-            around your life and goals.
+            My journey took me from Mumbai to the United Kingdom, where I earned an MSc in
+            Advanced Physiotherapy, became an HCPC-licensed physiotherapist, and treated
+            patients within the NHS in London. Over the past five years I've seen how often
+            recovery stalls simply because someone wasn't listened to.
           </p>
           <p className="mt-4 text-[#5B6358] leading-relaxed">
-            Whether you visit the clinic in Ghatkopar, prefer a home visit, or a virtual session,
-            you'll always be met with the same warmth and expertise.
+            That's why my practice is different — unhurried assessments, honest advice, and
+            treatment plans shaped entirely around your life and goals. As a certified Clinical
+            Pilates instructor (APPI, UK), I don't just relieve pain; I help you move well for
+            years to come — at the clinic in Ghatkopar, at home, or virtually.
           </p>
 
           <div className="mt-10 grid sm:grid-cols-3 gap-5">

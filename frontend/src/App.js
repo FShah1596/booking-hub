@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Toaster } from "@/components/ui/sonner";
 import { Navbar } from "@/sections/Navbar";
 import { Hero } from "@/sections/Hero";
+import { CredentialsBar } from "@/sections/CredentialsBar";
 import { About } from "@/sections/About";
 import { Services } from "@/sections/Services";
 import { Certificates } from "@/sections/Certificates";
@@ -18,6 +19,7 @@ const Home = () => (
     <Navbar />
     <main>
       <Hero />
+      <CredentialsBar />
       <About />
       <Services />
       <Certificates />

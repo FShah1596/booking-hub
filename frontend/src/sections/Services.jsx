@@ -1,21 +1,22 @@
 import { motion } from "framer-motion";
-import { HandHeart, Activity, Bone, Dumbbell, Brain, Video } from "lucide-react";
+import { HandHeart, Activity, Bone, Dumbbell, Brain, Video, Flower2, Syringe, Ribbon, Wind, PersonStanding, HeartPulse } from "lucide-react";
 import { SERVICES } from "../data/content";
 
-const icons = { HandHeart, Activity, Bone, Dumbbell, Brain, Video };
+const icons = { HandHeart, Activity, Bone, Dumbbell, Brain, Video, Flower2, Syringe, Ribbon, Wind, PersonStanding, HeartPulse };
 
 export const Services = () => {
   return (
     <section id="services" className="py-24 lg:py-32 bg-[#F5F2EA] relative">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div className="max-w-2xl">
-          <span className="text-sm tracking-[0.2em] uppercase text-[#C68A71]">Treatments</span>
+          <span className="text-sm tracking-[0.2em] uppercase text-[#C68A71]">Our Specialities</span>
           <h2 className="font-serif-display text-4xl sm:text-5xl tracking-tight text-[#2D332A] mt-3 leading-tight">
-            Care shaped around your body
+            World-class care, close to home
           </h2>
           <p className="mt-5 text-[#5B6358] leading-relaxed">
-            From everyday aches to complex recovery, each treatment begins with a thorough
-            assessment to find the real cause — not just the symptom.
+            From clinical Pilates to advanced manual therapy, every treatment draws on
+            UK-trained expertise and begins with a thorough assessment to find the real
+            cause — not just the symptom.
           </p>
         </div>
 
