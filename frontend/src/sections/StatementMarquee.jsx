@@ -14,7 +14,7 @@ export const StatementMarquee = () => {
   const line = [...WORDS, ...WORDS, ...WORDS];
 
   return (
-    <section ref={ref} className="bg-[#FDFBF7] py-16 lg:py-24 overflow-hidden">
+    <section ref={ref} className="relative bg-[#FDFBF7] py-16 lg:py-24 overflow-hidden">
       <motion.div style={{ x }} className="whitespace-nowrap will-change-transform">
         <div className="inline-flex items-center gap-10">
           {line.map((w, i) => (

@@ -1,0 +1,28 @@
+{
+  "summary": "Frontend-only regression for Coreacle Physio. Verified no runtime errors, all 13 sections render, booking flow submits successfully. However, the framer-motion 'non-static position' warning is STILL present after full-page scroll despite the StatementMarquee 'relative' class fix.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "framer-motion useScroll", "issue": "Warning 'Please ensure that the container has a non-static position, like relative, fixed, or absolute to ensure scroll offset is calculated correctly.' STILL appears once on page load/scroll despite all three useScroll target <section>s (Hero#home, Manifesto#approach, StatementMarquee) having computed position:relative (verified via getComputedStyle). Fix in StatementMarquee.jsx is applied but did not eliminate the warning.", "selector": "console warning", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [],
+  "action_items": [
+    "The 'non-static position' warning is NOT resolved. Root cause is NOT the StatementMarquee section (already relative). Investigate: (a) framer-motion's useScroll default 'container' is the window — the warning may be triggered when the scroll CONTAINER (document.documentElement / body) is affected by Lenis smooth-scroll transforms. Consider passing an explicit container ref or ensuring html/body has position:relative. (b) It may fire during initial mount before the ref is attached; wrap useScroll options with layoutEffect check or pass `layoutEffect: false`. (c) Check framer-motion version compatibility with Lenis. Consider upgrading framer-motion or removing Lenis wrapping of the useScroll targets.",
+    "Only 1 useScroll warning appears (not 3), suggesting a specific target still trips the check — possibly Hero because it's the first to mount before layout finishes. Try adding `layoutEffect: false` to useScroll options or delaying via useEffect."
+  ],
+  "critical_code_review_comments": [
+    "Hero.jsx section uses id='home' but review_request references 'Hero' — cosmetic mismatch, not a bug.",
+    "Several sections (certificates, awareness, faq, booking, contact) have position:static — fine since they aren't useScroll targets, but if parallax is added later they'll need 'relative'."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A", "frontend": "90%"},
+  "test_credentials": "None (no auth)",
+  "seed_data_creation": "None",
+  "retest_needed": true,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Verified via getComputedStyle: Hero (#home), Manifesto (#approach), and StatementMarquee (5th section, no id) all have position:relative. Yet a single framer-motion useScroll warning still emits. Booking form works end-to-end (booking-success shown). Zero pageerrors, zero JS errors. Full section list present: home, marquee(no id), about, approach, statementmarquee(no id), services, certificates, reviews, awareness, faq, booking, contact, footer. Warning to investigate: 'Please ensure that the container has a non-static position...'",
+  "rca of the issue": "The StatementMarquee fix (adding 'relative') was correctly applied and confirmed in DOM computed styles, but did NOT eliminate the warning. Since all three useScroll target sections now have position:relative and the warning still fires exactly once, the root cause is likely elsewhere: either (1) framer-motion's default scroll container (window/documentElement) is being flagged due to Lenis smooth scroll transforms on html/body, or (2) one of the useScroll targets is being measured before its ref attaches during initial mount. Recommended mitigation: pass `layoutEffect: false` to useScroll or explicitly ensure html { position: relative } via global CSS."
+}
