@@ -31,7 +31,8 @@ body {
 
 ::selection { background: var(--terracotta-light); color: var(--text-primary); }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; position: relative; }
+body { position: relative; }
 
 section[id] { scroll-margin-top: 88px; }
 

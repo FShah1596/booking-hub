@@ -1,0 +1,34 @@
+{
+  "summary": "Frontend-only regression + console-noise attribution test for Coreacle Physio. Loaded site with viewport 1920x800, captured all console + pageerrors, scrolled to y=1200/3000/5000/7000/9500/0 to trigger all framer-motion useScroll sections. Verified all sections render, review dialog opens (testimonial-readmore-0), booking form submits successfully -> booking-success toast visible. ZERO runtime errors and ZERO warnings originating from the application bundle. ZERO page errors. Only 2 non-error console messages captured: (1) an INFO log from https://assets.emergent.sh/scripts/emergent-main.js (React DevTools suggestion — external Emergent platform script), (2) a DEBUG log from https://maps.gstatic.com/maps-api-v3/embed/js/... (external Google Maps embed). The previously reported 'non-static position' warning from emergent-main.js:55 did NOT reappear in this run; regardless, that source is external platform code and not an application bug.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "console_attribution": {
+    "app_bundle_errors_or_warnings": 0,
+    "external_errors_or_warnings": 0,
+    "page_errors": 0,
+    "captured_messages": [
+      {"type": "info", "src": "external-emergent", "url": "https://assets.emergent.sh/scripts/emergent-main.js", "text": "React DevTools suggestion"},
+      {"type": "debug", "src": "external-google-maps", "url": "https://maps.gstatic.com/maps-api-v3/embed/js/65/11b/init_embed.js", "text": "Search endpoint requested!"}
+    ]
+  },
+  "regression_checks": {
+    "sections_rendered": {"home": true, "about": true, "approach": true, "services": true, "certificates": true, "reviews": true, "awareness": true, "faq": true, "booking": true, "contact": true},
+    "review_dialog_opens": true,
+    "booking_success": true,
+    "red_error_overlay": false,
+    "blank_screen": false
+  },
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [],
+  "updated_files": [],
+  "success_rate": {"backend": "n/a", "frontend": "100%"},
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "App is clean. Any 'non-static position' warning previously observed originates from external https://assets.emergent.sh/scripts/emergent-main.js (Emergent platform overlay/badge script injected into public/index.html) and is not modifiable from the app. In this run it did not appear at all. All primary flows (sections render, review dialog, booking submission) pass."
+}
