@@ -1,1 +1,188 @@
 # Here are your Instructions
+# Coreacle Physio — Website
+
+A single-page marketing + appointment-booking website for physiotherapist **Dr Kavya Parekh** ("Coreacle Physio", Ghatkopar West, Mumbai).
+
+Stack: **React (CRA + CRACO)** frontend · **FastAPI** backend · **MongoDB** database · **Gmail SMTP** for emails.
+
+---
+
+## Table of Contents
+1. [Features](#features)
+2. [Project Structure](#project-structure)
+3. [Prerequisites](#prerequisites)
+4. [Environment Variables (Credentials & Tokens)](#environment-variables-credentials--tokens)
+5. [How to get the Gmail App Password](#how-to-get-the-gmail-app-password)
+6. [Local Setup & Run](#local-setup--run)
+7. [API Reference](#api-reference)
+8. [Editing Content](#editing-content)
+9. [Troubleshooting](#troubleshooting)
+
+---
+
+## Features
+- Kinetic hero, premium motion (Lenis smooth scroll + Framer Motion), numbered "method" manifesto, editorial marquee.
+- About / UK credentials, 12 specialities, qualifications, 5 real patient reviews (with "Read full review" dialog).
+- Instagram awareness section, FAQ, Google Maps location.
+- Built-in booking form → saves to MongoDB and emails **both** the patient and the doctor via Gmail SMTP.
+
+---
+
+## Project Structure
+```
+/app
+├── backend
+│   ├── server.py           # FastAPI app: /api/bookings, /api/contact
+│   ├── requirements.txt
+│   └── .env                # backend secrets (NOT committed)
+├── frontend
+│   ├── src
+│   │   ├── App.js          # page composition + routing
+│   │   ├── index.css       # theme tokens + Lenis CSS
+│   │   ├── data/content.js # ALL editable site content (name, services, reviews...)
+│   │   ├── components/      # SmoothScroll + shadcn/ui
+│   │   ├── lib/scroll.js    # anchor smooth-scroll helper
+│   │   └── sections/        # Navbar, Hero, About, Manifesto, Services, etc.
+│   ├── package.json
+│   └── .env                # frontend config (NOT committed)
+└── README.md
+```
+
+---
+
+## Prerequisites
+- **Node.js** 18+ and **Yarn** (this project uses yarn, NOT npm)
+- **Python** 3.11+
+- **MongoDB** running locally (or a MongoDB Atlas connection string)
+
+---
+
+## Environment Variables (Credentials & Tokens)
+
+> `.env` files are **not** exported from Emergent for security — create them manually as below.
+
+### `backend/.env`
+| Key | Required | Example / Notes |
+|-----|----------|-----------------|
+| `MONGO_URL` | ✅ | `mongodb://localhost:27017` (or your Atlas URI) |
+| `DB_NAME` | ✅ | `coreacle` (any name) |
+| `CORS_ORIGINS` | ✅ | `*` for local dev, or your domain in prod |
+| `SMTP_HOST` | ✅ | `smtp.gmail.com` |
+| `SMTP_PORT` | ✅ | `587` |
+| `SMTP_USERNAME` | ✅ | `kavyaparekh97@gmail.com` (the Gmail that sends mail) |
+| `SMTP_PASSWORD` | ✅ for emails | **Gmail App Password** (16 chars) — see below. If empty, bookings still save but no email is sent. |
+| `SENDER_NAME` | optional | `Coreacle Physio` |
+| `DOCTOR_EMAIL` | ✅ for doctor notifications | `kavyaparekh97@gmail.com` (where booking alerts go) |
+| `CLINIC_NAME` | optional | `Coreacle Physio` |
+
+Example `backend/.env`:
+```env
+MONGO_URL="mongodb://localhost:27017"
+DB_NAME="coreacle"
+CORS_ORIGINS="*"
+SMTP_HOST="smtp.gmail.com"
+SMTP_PORT="587"
+SMTP_USERNAME="kavyaparekh97@gmail.com"
+SMTP_PASSWORD="your-16-char-app-password"
+SENDER_NAME="Coreacle Physio"
+DOCTOR_EMAIL="kavyaparekh97@gmail.com"
+CLINIC_NAME="Coreacle Physio"
+```
+
+### `frontend/.env`
+| Key | Required | Notes |
+|-----|----------|-------|
+| `REACT_APP_BACKEND_URL` | ✅ | Base URL of the backend. Local: `http://localhost:8001`. All API calls use `${REACT_APP_BACKEND_URL}/api/...` |
+
+Example `frontend/.env`:
+```env
+REACT_APP_BACKEND_URL=http://localhost:8001
+```
+
+### Tokens summary
+- The **only external credential** this app needs is a **Gmail App Password** (for sending emails).
+- No Stripe / OAuth / third-party API keys are used. No user login/auth.
+
+---
+
+## How to get the Gmail App Password
+1. Sign in to the Google account **kavyaparekh97@gmail.com**.
+2. Enable **2-Step Verification**: Google Account → **Security** → **2-Step Verification**.
+3. Go to **https://myaccount.google.com/apppasswords**.
+4. Create a new app password (name it e.g. "Coreacle Website"). Google shows a **16-character** code.
+5. Put that code (spaces removed) into `SMTP_PASSWORD` in `backend/.env`.
+
+> Note: A plain Gmail login password will NOT work — Gmail requires an App Password with 2-Step Verification enabled.
+
+---
+
+## Local Setup & Run
+
+### 1. MongoDB
+Make sure MongoDB is running locally (default `mongodb://localhost:27017`), or set `MONGO_URL` to your Atlas URI.
+
+### 2. Backend (FastAPI)
+```bash
+cd backend
+python -m venv venv && source venv/bin/activate   # (Windows: venv\Scripts\activate)
+pip install -r requirements.txt
+# create backend/.env as shown above
+uvicorn server:app --host 0.0.0.0 --port 8001 --reload
+```
+Backend runs at **http://localhost:8001** (health check: `GET http://localhost:8001/api/`).
+
+### 3. Frontend (React)
+```bash
+cd frontend
+yarn install
+# create frontend/.env with REACT_APP_BACKEND_URL=http://localhost:8001
+yarn start
+```
+Frontend runs at **http://localhost:3000**.
+
+Open http://localhost:3000 in your browser.
+
+---
+
+## API Reference
+All routes are prefixed with `/api`.
+
+| Method | Endpoint | Body | Description |
+|--------|----------|------|-------------|
+| `GET` | `/api/` | — | Health check |
+| `POST` | `/api/bookings` | `{ name, email, phone, service, preferred_date, preferred_time, mode, concern }` | Create booking → saves to DB + emails patient & doctor |
+| `GET` | `/api/bookings` | — | List all bookings (newest first) |
+| `POST` | `/api/contact` | `{ name, email, message }` | Save a contact message (+ emails doctor) |
+
+Quick test:
+```bash
+curl -X POST http://localhost:8001/api/bookings \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Test","email":"you@example.com","phone":"+91...","service":"Manual Therapy","preferred_date":"2026-12-20","preferred_time":"11:00 AM","mode":"In-clinic","concern":"back pain"}'
+```
+Response includes `email_sent: true/false` (false if `SMTP_PASSWORD` is not set).
+
+---
+
+## Editing Content
+Almost all site text lives in **`frontend/src/data/content.js`**:
+- `CLINIC` — name, doctor, phone, address, Instagram, rating.
+- `SERVICES` — the specialities grid.
+- `CERTIFICATES` — qualifications.
+- `TESTIMONIALS` — patient reviews.
+- `AWARENESS`, `FAQS`, `CREDENTIAL_BADGES`.
+
+Change values there and the site updates automatically (hot reload in dev).
+
+---
+
+## Troubleshooting
+- **Emails not sending** → `SMTP_PASSWORD` missing/incorrect, or 2-Step Verification not enabled on the Gmail account. Bookings still save; check backend logs for the SMTP error.
+- **Frontend can't reach backend** → verify `REACT_APP_BACKEND_URL` matches where the backend runs; restart `yarn start` after changing `.env`.
+- **MongoDB connection error** → ensure MongoDB is running and `MONGO_URL` is correct.
+- **Blank page after restart** → give services a few seconds to compile, then refresh.
+- **Use yarn, not npm** for the frontend to avoid dependency issues.
+
+---
+
+_Built on Emergent. Frontend React + FastAPI + MongoDB._
