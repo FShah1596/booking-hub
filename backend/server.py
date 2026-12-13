@@ -25,9 +25,9 @@ SMTP_HOST = os.environ.get('SMTP_HOST', 'smtp.gmail.com')
 SMTP_PORT = int(os.environ.get('SMTP_PORT', '587'))
 SMTP_USERNAME = os.environ.get('SMTP_USERNAME', '')
 SMTP_PASSWORD = os.environ.get('SMTP_PASSWORD', '')
-SENDER_NAME = os.environ.get('SENDER_NAME', 'Coreacle Physio')
+SENDER_NAME = os.environ.get('SENDER_NAME', 'Coreacle Health')
 DOCTOR_EMAIL = os.environ.get('DOCTOR_EMAIL', '')
-CLINIC_NAME = os.environ.get('CLINIC_NAME', 'Coreacle Physio')
+CLINIC_NAME = os.environ.get('CLINIC_NAME', 'Coreacle Health')
 
 app = FastAPI()
 api_router = APIRouter(prefix="/api")
@@ -153,7 +153,7 @@ async def _send(to_email: str, subject: str, html: str) -> bool:
 # ---------- Routes ----------
 @api_router.get("/")
 async def root():
-    return {"message": "Coreacle Physio API"}
+    return {"message": "Coreacle Health API"}
 
 
 @api_router.post("/bookings", response_model=Booking)

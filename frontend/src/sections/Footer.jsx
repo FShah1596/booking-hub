@@ -12,7 +12,7 @@ export const Footer = () => {
             <p className="font-serif-display text-3xl">{CLINIC.brand}</p>
             <p className="text-sm text-[#E8CFC1] mt-1">{CLINIC.doctor} · {CLINIC.credential}</p>
             <p className="mt-5 text-[#FDFBF7]/70 text-sm leading-relaxed max-w-xs">
-              {CLINIC.tagline} Compassionate physiotherapy in the heart of Ghatkopar West, Mumbai.
+              {CLINIC.tagline} Compassionate physiotherapy in Mumbai.
             </p>
           </div>
 
@@ -37,7 +37,7 @@ export const Footer = () => {
                 <Phone size={16} strokeWidth={1.5} /> {CLINIC.phone}
               </a>
               <a href={CLINIC.mapsUrl} target="_blank" rel="noreferrer" className="flex items-start gap-2 hover:text-[#E8CFC1] transition-colors">
-                <MapPin size={16} strokeWidth={1.5} className="mt-0.5" /> Ghatkopar West, Mumbai
+                <MapPin size={16} strokeWidth={1.5} className="mt-0.5" /> Mumbai
               </a>
               <a href={CLINIC.instagram} target="_blank" rel="noreferrer" className="flex items-center gap-2 hover:text-[#E8CFC1] transition-colors">
                 <Instagram size={16} strokeWidth={1.5} /> {CLINIC.instagramHandle}

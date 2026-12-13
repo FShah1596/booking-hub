@@ -36,19 +36,32 @@ export const About = () => {
         <div className="order-1 lg:order-2">
           <span className="text-sm tracking-[0.2em] uppercase text-[#C68A71]">About</span>
           <h2 className="font-serif-display text-4xl sm:text-5xl tracking-tight text-[#2D332A] mt-3 leading-tight">
-            Healing built on trust, not haste
+            Healing built on trust
+            <span className="block text-[#8B957E]">Physiotherapy built around you</span>
           </h2>
           <p className="mt-6 text-[#5B6358] leading-relaxed">
-            My journey took me from Mumbai to the United Kingdom, where I earned an MSc in
-            Advanced Physiotherapy, became an HCPC-licensed physiotherapist, and treated
-            patients within the NHS in London. Over the past five years I've seen how often
-            recovery stalls simply because someone wasn't listened to.
+            Dr. Kavya Parekh’s journey took her from Mumbai to the United
+            Kingdom, where she earned an MSc in Advanced Physiotherapy, became a
+            HCPC-registered physiotherapist, and worked with NHS patients as well as in
+            private practice across London.
           </p>
           <p className="mt-4 text-[#5B6358] leading-relaxed">
-            That's why my practice is different — unhurried assessments, honest advice, and
-            treatment plans shaped entirely around your life and goals. As a certified Clinical
-            Pilates instructor (APPI, UK), I don't just relieve pain; I help you move well for
-            years to come — at the clinic in Ghatkopar, at home, or virtually.
+            Over the years, she has seen how often recovery can stall when people feel
+            rushed, unheard, or given a treatment plan that doesn’t fit their life.
+          </p>
+          <p className="mt-4 text-[#5B6358] leading-relaxed">
+            That’s why her approach is different — thorough assessments, clear clinical
+            reasoning, honest advice, and treatment plans shaped around your goals.
+          </p>
+          <p className="mt-4 text-[#5B6358] leading-relaxed">
+            As a Clinical Pilates instructor certified by the Australian Physiotherapy and
+            Pilates Institute (APPI), UK, she combines physiotherapy, movement, Pilates and
+            strength-based rehabilitation to help people not only manage pain, but build
+            confidence in their bodies and move well for the long term.
+          </p>
+          <p className="mt-4 text-[#5B6358] leading-relaxed">
+            Care is available in clinic in Mumbai, through home visits by Dr. Kavya or her
+            team, and virtually for clients in India and internationally.
           </p>
 
           <div className="mt-10 grid sm:grid-cols-3 gap-5">

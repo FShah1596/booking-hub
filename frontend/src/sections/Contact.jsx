@@ -8,9 +8,9 @@ export const Contact = () => {
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div className="grid lg:grid-cols-2 gap-12 items-stretch">
           <div>
-            <span className="text-sm tracking-[0.2em] uppercase text-[#C68A71]">Visit</span>
+            <span className="text-sm tracking-[0.2em] uppercase text-[#C68A71]">Contact</span>
             <h2 className="font-serif-display text-4xl sm:text-5xl tracking-tight text-[#2D332A] mt-3 leading-tight">
-              Come say hello in Ghatkopar
+              Get in touch
             </h2>
             <p className="mt-5 text-[#5B6358] leading-relaxed max-w-lg">
               Warm, easy to reach, and always welcoming. Drop by, call, or follow along

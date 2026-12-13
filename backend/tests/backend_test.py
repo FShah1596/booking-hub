@@ -1,4 +1,4 @@
-"""Backend tests for Coreacle Physio API (bookings + contact)."""
+"""Backend tests for Coreacle Health API (bookings + contact)."""
 import os
 import pytest
 import requests

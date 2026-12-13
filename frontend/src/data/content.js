@@ -1,14 +1,14 @@
-// Central content for the Coreacle Physio website — easily editable.
+// Central content for the Coreacle Health website — easily editable.
 export const CLINIC = {
-  brand: "Coreacle Physio",
-  doctor: "Dr Kavya Parekh",
-  credential: "PT · MSc Advanced Physiotherapy (UK)",
+  brand: "Coreacle Health",
+  doctor: "Dr. Kavya Parekh (PT)",
+  credential: "MSc Advanced Physiotherapy (UK)",
   headline: "UK-trained. HCPC licensed. Former NHS London physiotherapist.",
   tagline: "Move better. Heal gently. Live fully.",
   phone: "+91 80974 85556",
   phoneRaw: "+918097485556",
   rating: "5.0",
-  experience: "5+",
+  experience: "6+",
   address:
     "Shop 7, Navratna, near Ramleela Ground, opp. BMC School, Maneklal Estate, Ghatkopar West, Mumbai, Maharashtra 400086",
   hours: "Mon – Sat · Opens 10:00 AM",
@@ -18,13 +18,20 @@ export const CLINIC = {
     "https://www.google.com/maps/place/Dr+Kavya+Parekh+(PT)/@19.0898932,72.8999399,17z",
 };
 
+// Headline stats shown in the hero
+export const STATS = [
+  { value: "6+", unit: "yrs", label: "of clinical physiotherapy experience across the UK & India" },
+  { value: "3+", unit: "yrs", label: "of NHS & private physiotherapy experience in Manchester and London" },
+  { value: "3+", unit: "yrs", label: "helping people build strength through Pilates & physiotherapy-led strength training" },
+];
+
 // Short prestige badges shown in the trust bar
 export const CREDENTIAL_BADGES = [
   "Former NHS London Physiotherapist",
   "MSc Advanced Physiotherapy — UK",
   "HCPC Licensed (UK)",
   "Certified Pilates Instructor — APPI, UK",
-  "5+ Years of Clinical Experience",
+  "6+ Years of Clinical Experience",
 ];
 
 export const IMAGES = {
@@ -63,11 +70,6 @@ export const SERVICES = [
     desc: "Certified taping techniques to support joints, reduce swelling and aid safe recovery.",
   },
   {
-    icon: "Wind",
-    title: "Cupping Therapy",
-    desc: "Gentle myofascial cupping to improve circulation and ease tension in tight tissues.",
-  },
-  {
     icon: "Dumbbell",
     title: "Sports Injury Rehab",
     desc: "Evidence-based return-to-play programs for sprains, strains and overuse injuries.",
@@ -97,17 +99,60 @@ export const SERVICES = [
     title: "Women's Health Physio",
     desc: "Sensitive, personalised care for pre/post-natal recovery and pelvic health.",
   },
-  {
-    icon: "Video",
-    title: "Home & Virtual Visits",
-    desc: "The same expert care in the comfort of your home or via a guided video consultation.",
-  },
+];
+
+// Extra options in the "Our Specialities" dropdown
+export const HOME_VISIT_TEXT =
+  "Dr. Kavya Parekh or her team (depending on your location) can visit you — if you are elderly or unable to move out of the house because of pain, or it is for post-surgical rehabilitation.";
+export const VIRTUAL_ITEMS = [
+  "Musculoskeletal Diagnosis",
+  "Targeted Rehab Exercises",
+  "Mat Pilates",
+  "Clinical Pilates",
+];
+
+// Options for "Select your concern / service" in the booking form
+export const CONCERNS = [
+  "Low back pain",
+  "Neck pain",
+  "Shoulder pain",
+  "Upper back pain",
+  "Hand pain",
+  "Wrist pain",
+  "Elbow pain",
+  "Hip pain",
+  "Thigh pain",
+  "Knee pain",
+  "Calf pain",
+  "Ankle and foot pain",
+  "Mat Pilates",
+];
+
+// Country codes for the phone field (India first / default)
+export const COUNTRY_CODES = [
+  { code: "+91", name: "India" },
+  { code: "+44", name: "United Kingdom" },
+  { code: "+1", name: "USA / Canada" },
+  { code: "+61", name: "Australia" },
+  { code: "+64", name: "New Zealand" },
+  { code: "+971", name: "UAE" },
+  { code: "+966", name: "Saudi Arabia" },
+  { code: "+974", name: "Qatar" },
+  { code: "+965", name: "Kuwait" },
+  { code: "+968", name: "Oman" },
+  { code: "+65", name: "Singapore" },
+  { code: "+60", name: "Malaysia" },
+  { code: "+254", name: "Kenya" },
+  { code: "+27", name: "South Africa" },
+  { code: "+49", name: "Germany" },
+  { code: "+33", name: "France" },
+  { code: "+353", name: "Ireland" },
 ];
 
 export const CERTIFICATES = [
   { title: "MSc Advanced Physiotherapy", org: "United Kingdom" },
   { title: "Licensed HCPC Physiotherapist", org: "Health & Care Professions Council, UK" },
-  { title: "Former Physiotherapist — NHS London", org: "National Health Service, UK" },
+  { title: "Former Physiotherapist for NHS London", org: "via private company for National Health Service, UK" },
   { title: "BPTH", org: "Maharashtra University of Health Sciences (MUHS)" },
   { title: "Certified Pilates Instructor", org: "APPI, United Kingdom" },
   { title: "MOTPT · CKTP · CDNT", org: "Manual Therapy · Kinesio Taping · Dry Needling" },
@@ -173,7 +218,7 @@ export const FAQS = [
   },
   {
     q: "Do you offer clinical Pilates and home visits?",
-    a: "Yes. As an APPI (UK) certified instructor, rehab-focused Pilates is available, along with home visits in Ghatkopar and guided virtual consultations.",
+    a: "Yes. As an APPI (UK) certified instructor, rehab-focused Pilates is available, along with home visits and guided virtual consultations.",
   },
   {
     q: "How many sessions will I need?",

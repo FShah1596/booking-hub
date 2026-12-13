@@ -1,10 +1,10 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Star, MapPin, ArrowRight, Instagram } from "lucide-react";
-import { CLINIC, IMAGES } from "../data/content";
+import { CLINIC, IMAGES, STATS } from "../data/content";
 import { handleNavClick } from "../lib/scroll";
 
-const HEAD_LINES = ["Gentle, expert", "physiotherapy", "that puts you first."];
+const HEAD_LINES = ["Expert physiotherapy", "and Mat Pilates", "that puts you first."];
 
 const ease = [0.22, 1, 0.36, 1];
 
@@ -46,7 +46,7 @@ export const Hero = () => {
           >
             <Star size={15} className="text-[#B08968] fill-[#B08968]" strokeWidth={1.5} />
             <span className="text-sm text-[#5B6358]">
-              Rated {CLINIC.rating} · UK-trained · Trusted in Ghatkopar
+              Rated {CLINIC.rating} · UK-trained
             </span>
           </motion.div>
 
@@ -77,10 +77,12 @@ export const Hero = () => {
             transition={{ duration: 0.8, delay: 0.7, ease }}
             className="mt-7 text-base sm:text-lg text-[#5B6358] leading-relaxed max-w-xl"
           >
-            I'm {CLINIC.doctor} — a former NHS London physiotherapist with an MSc in Advanced
-            Physiotherapy (UK) and certified in Clinical Pilates. From nagging back pain to
-            post-surgery recovery, I create calm, personalised care plans — never rushed,
-            never over-treated.
+            {CLINIC.doctor} is a former NHS London physiotherapist with an MSc in Advanced
+            Physiotherapy (UK) and is certified in Clinical Pilates by the Australian
+            Physiotherapy and Pilates Institute (APPI). From persistent back pain to
+            post-surgery recovery, from weakness to becoming stronger, she creates
+            personalised care plans around your needs and goals — never rushed, never
+            over-treated.
           </motion.p>
 
           <motion.div
@@ -109,13 +111,30 @@ export const Hero = () => {
           </motion.div>
 
           <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 1.0, ease }}
+            data-testid="hero-stats"
+            className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-5"
+          >
+            {STATS.map((st) => (
+              <div key={st.label} className="border-t border-[#E2DCD0] pt-4">
+                <p className="font-serif-display text-3xl text-[#8B957E]">
+                  {st.value} <span className="text-xl">{st.unit}</span>
+                </p>
+                <p className="text-sm text-[#5B6358] mt-1 leading-snug">{st.label}</p>
+              </div>
+            ))}
+          </motion.div>
+
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 1.1 }}
             className="mt-10 flex items-center gap-6 text-sm text-[#5B6358]"
           >
             <span className="inline-flex items-center gap-2">
-              <MapPin size={16} className="text-[#8B957E]" strokeWidth={1.5} /> Ghatkopar West, Mumbai
+              <MapPin size={16} className="text-[#8B957E]" strokeWidth={1.5} /> Mumbai
             </span>
             <a
               href={CLINIC.instagram}
@@ -144,17 +163,6 @@ export const Hero = () => {
             />
             <div className="absolute inset-0 ring-1 ring-inset ring-[#2D332A]/5 rounded-[2rem]" />
           </div>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.7 }}
-            className="absolute -bottom-6 -left-4 sm:left-6 z-10 bg-[#FDFBF7] rounded-2xl p-5 shadow-[0_12px_40px_rgba(45,51,42,0.12)] border border-[#E2DCD0] max-w-[230px]"
-          >
-            <p className="font-serif-display text-3xl text-[#8B957E]">{CLINIC.experience} yrs</p>
-            <p className="text-sm text-[#5B6358] mt-1">
-              of UK &amp; India clinical experience, helping patients move pain-free.
-            </p>
-          </motion.div>
         </motion.div>
       </div>
     </section>

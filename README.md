@@ -1,7 +1,7 @@
 # Here are your Instructions
-# Coreacle Physio — Website
+# Coreacle Health — Website
 
-A single-page marketing + appointment-booking website for physiotherapist **Dr Kavya Parekh** ("Coreacle Physio", Ghatkopar West, Mumbai).
+A single-page marketing + appointment-booking website for physiotherapist **Dr Kavya Parekh** ("Coreacle Health", Mumbai).
 
 Stack: **React (CRA + CRACO)** frontend · **FastAPI** backend · **MongoDB** database · **Gmail SMTP** for emails.
 
@@ -42,7 +42,7 @@ Stack: **React (CRA + CRACO)** frontend · **FastAPI** backend · **MongoDB** da
 │   │   ├── data/content.js # ALL editable site content (name, services, reviews...)
 │   │   ├── components/      # SmoothScroll + shadcn/ui
 │   │   ├── lib/scroll.js    # anchor smooth-scroll helper
-│   │   └── sections/        # Navbar, Hero, About, Manifesto, Services, etc.
+│   │   └── sections/        # Navbar, Hero, About, Services, etc.
 │   ├── package.json
 │   └── .env                # frontend config (NOT committed)
 └── README.md
@@ -71,9 +71,9 @@ Stack: **React (CRA + CRACO)** frontend · **FastAPI** backend · **MongoDB** da
 | `SMTP_PORT` | ✅ | `587` |
 | `SMTP_USERNAME` | ✅ | `kavyaparekh97@gmail.com` (the Gmail that sends mail) |
 | `SMTP_PASSWORD` | ✅ for emails | **Gmail App Password** (16 chars) — see below. If empty, bookings still save but no email is sent. |
-| `SENDER_NAME` | optional | `Coreacle Physio` |
+| `SENDER_NAME` | optional | `Coreacle Health` |
 | `DOCTOR_EMAIL` | ✅ for doctor notifications | `kavyaparekh97@gmail.com` (where booking alerts go) |
-| `CLINIC_NAME` | optional | `Coreacle Physio` |
+| `CLINIC_NAME` | optional | `Coreacle Health` |
 
 Example `backend/.env`:
 ```env
@@ -84,9 +84,9 @@ SMTP_HOST="smtp.gmail.com"
 SMTP_PORT="587"
 SMTP_USERNAME="kavyaparekh97@gmail.com"
 SMTP_PASSWORD="your-16-char-app-password"
-SENDER_NAME="Coreacle Physio"
+SENDER_NAME="Coreacle Health"
 DOCTOR_EMAIL="kavyaparekh97@gmail.com"
-CLINIC_NAME="Coreacle Physio"
+CLINIC_NAME="Coreacle Health"
 ```
 
 ### `frontend/.env`
@@ -167,7 +167,7 @@ Response includes `email_sent: true/false` (false if `SMTP_PASSWORD` is not set)
 ## Editing Content
 Almost all site text lives in **`frontend/src/data/content.js`**:
 - `CLINIC` — name, doctor, phone, address, Instagram, rating.
-- `SERVICES` — the specialities grid.
+- `SERVICES` — the "In Clinic" specialities; `CONCERNS` — booking-form options; `STATS` — hero stats.
 - `CERTIFICATES` — qualifications.
 - `TESTIMONIALS` — patient reviews.
 - `AWARENESS`, `FAQS`, `CREDENTIAL_BADGES`.

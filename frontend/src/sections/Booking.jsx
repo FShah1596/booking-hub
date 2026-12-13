@@ -2,7 +2,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import axios from "axios";
 import { toast } from "sonner";
-import { CalendarHeart, Loader2, Phone, MapPin, Clock, CheckCircle2 } from "lucide-react";
+import { CalendarHeart, Loader2, Phone, Clock, CheckCircle2 } from "lucide-react";
 import {
   Select,
   SelectContent,
@@ -10,7 +10,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../components/ui/select";
-import { SERVICES, CLINIC } from "../data/content";
+import { CONCERNS, COUNTRY_CODES, CLINIC } from "../data/content";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
@@ -35,6 +35,7 @@ const selectCls =
 
 export const Booking = () => {
   const [form, setForm] = useState(empty);
+  const [dial, setDial] = useState("+91");
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(false);
 
@@ -48,7 +49,7 @@ export const Booking = () => {
     }
     setLoading(true);
     try {
-      await axios.post(`${API}/bookings`, form);
+      await axios.post(`${API}/bookings`, { ...form, phone: `${dial} ${form.phone.trim()}` });
       setDone(true);
       toast.success("Appointment request sent! Check your email for confirmation.");
       setForm(empty);
@@ -80,10 +81,6 @@ export const Booking = () => {
                 <div className="flex items-start gap-3">
                   <Phone size={18} strokeWidth={1.5} className="mt-0.5 shrink-0" />
                   <a href={`tel:${CLINIC.phoneRaw}`}>{CLINIC.phone}</a>
-                </div>
-                <div className="flex items-start gap-3">
-                  <MapPin size={18} strokeWidth={1.5} className="mt-0.5 shrink-0" />
-                  <span>{CLINIC.address}</span>
                 </div>
                 <div className="flex items-start gap-3">
                   <Clock size={18} strokeWidth={1.5} className="mt-0.5 shrink-0" />
@@ -120,7 +117,7 @@ export const Booking = () => {
               <form onSubmit={submit} className="grid sm:grid-cols-2 gap-5" data-testid="booking-form">
                 <div className="flex items-center gap-2 sm:col-span-2 mb-1">
                   <CalendarHeart className="text-[#C68A71]" size={24} strokeWidth={1.5} />
-                  <h3 className="font-serif-display text-2xl text-[#2D332A]">Appointment details</h3>
+                  <h3 className="font-serif-display text-2xl text-[#2D332A]">Initial Appointment Form</h3>
                 </div>
 
                 <div>
@@ -130,8 +127,25 @@ export const Booking = () => {
                 </div>
                 <div>
                   <label className="text-sm text-[#5B6358] mb-1.5 block">Phone *</label>
-                  <input data-testid="booking-phone" className={inputCls} value={form.phone}
-                    onChange={(e) => set("phone", e.target.value)} placeholder="+91 ..." />
+                  <div className="flex gap-2">
+                    <Select value={dial} onValueChange={setDial}>
+                      <SelectTrigger data-testid="booking-country-code" aria-label="Country code"
+                        className={`${selectCls} w-[6.5rem] shrink-0`}>
+                        <SelectValue>{dial}</SelectValue>
+                      </SelectTrigger>
+                      <SelectContent>
+                        {COUNTRY_CODES.map((c) => (
+                          <SelectItem key={c.code + c.name} value={c.code}>
+                            {c.name} ({c.code})
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    <input data-testid="booking-phone" type="tel" inputMode="tel"
+                      className={`${inputCls} min-w-0`} value={form.phone}
+                      onChange={(e) => set("phone", e.target.value.replace(/[^\d\s-]/g, ""))}
+                      placeholder="98765 43210" />
+                  </div>
                 </div>
                 <div className="sm:col-span-2">
                   <label className="text-sm text-[#5B6358] mb-1.5 block">Email *</label>
@@ -140,14 +154,14 @@ export const Booking = () => {
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="text-sm text-[#5B6358] mb-1.5 block">Service *</label>
+                  <label className="text-sm text-[#5B6358] mb-1.5 block">Select your concern / service *</label>
                   <Select value={form.service} onValueChange={(v) => set("service", v)}>
                     <SelectTrigger data-testid="booking-service" className={selectCls}>
-                      <SelectValue placeholder="Choose a treatment" />
+                      <SelectValue placeholder="Select your concern / service" />
                     </SelectTrigger>
                     <SelectContent>
-                      {SERVICES.map((s) => (
-                        <SelectItem key={s.title} value={s.title}>{s.title}</SelectItem>
+                      {CONCERNS.map((c) => (
+                        <SelectItem key={c} value={c}>{c}</SelectItem>
                       ))}
                     </SelectContent>
                   </Select>
