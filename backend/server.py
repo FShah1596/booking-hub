@@ -62,7 +62,7 @@ class BookingCreate(BaseModel):
         "Mat Pilates",
     ]
     preferred_date: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
-    preferred_time: Literal["10:00 AM", "11:00 AM", "12:00 PM", "3:00 PM", "4:00 PM", "5:00 PM", "6:00 PM"]
+    preferred_time: Literal["10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM", "4:00 PM", "5:00 PM", "6:00 PM", "7:00 PM"]
     mode: Literal["In-clinic", "Home visit", "Virtual consultation"] = "In-clinic"
     @field_validator("preferred_date")
     @classmethod
@@ -71,6 +71,26 @@ class BookingCreate(BaseModel):
             datetime.strptime(value, "%Y-%m-%d")
         except ValueError as exc:
             raise ValueError("preferred_date must be a valid calendar date") from exc
+        return value
+
+    @field_validator("preferred_time")
+    @classmethod
+    def validate_time_for_booking_day(cls, value: str, info):
+        preferred_date = info.data.get("preferred_date")
+        if not preferred_date:
+            return value
+        day = datetime.strptime(preferred_date, "%Y-%m-%d").weekday()
+        morning_days = {1, 3, 5}  # Tuesday, Thursday, Saturday
+        afternoon_days = {0, 2, 4}  # Monday, Wednesday, Friday
+        allowed = (
+            {"10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM"}
+            if day in morning_days
+            else {"4:00 PM", "5:00 PM", "6:00 PM", "7:00 PM"}
+            if day in afternoon_days
+            else set()
+        )
+        if value not in allowed:
+            raise ValueError("The selected time is not available on this day")
         return value
 
 
