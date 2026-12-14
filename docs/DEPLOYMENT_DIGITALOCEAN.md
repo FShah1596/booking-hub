@@ -2,6 +2,8 @@
 
 **Status: planning only. No cloud account resources have been created, no deployment has occurred, and no production database has been accessed.**
 
+**Current recommendation (subject to final account/region/plan verification): Railway Hobby for FastAPI + MongoDB Atlas Flex for MongoDB + free static hosting for React. This is a cost-conscious, managed starting point, not a high-availability database design. If automatic database failover becomes a launch requirement, upgrade to an Atlas Dedicated M10+ cluster (or another managed three-node MongoDB tier) and budget substantially more.**
+
 ## Goals and constraints
 
 - Keep recurring infrastructure costs low for a small clinic and low booking volume.
@@ -16,9 +18,9 @@
 
 | Option | Indicative starting cost | Debugging | India-region consideration | Assessment |
 |---|---:|---|---|---|
-| DigitalOcean App Platform + Managed MongoDB | About $20.23–$25.23/month, depending on backend size | Build/deploy/runtime logs, health checks and platform metrics | App Platform dynamic services and Managed MongoDB are listed as available in Bangalore (BLR); static site delivery uses the global CDN | **Preferred for initial production** because the app and managed database can be placed in BLR. |
-| Railway Hobby + MongoDB Atlas Flex | Railway $5 minimum usage + Atlas Flex from about $8/month | Railway build/deploy/runtime logs, metrics and health checks; Hobby log retention is 7 days | Railway's documented Asia-Pacific region is Singapore, not India. A MongoDB region must be selected separately; cross-region application/database traffic should be avoided | Lower headline cost, but not the preferred production setup for India-based patient data. Atlas describes Flex as aimed at development/testing and it has limited backup controls. |
-| Render paid web service + MongoDB Atlas | Render web service from $7/month + Atlas plan | Deployment/runtime logs, metrics, health checks and service troubleshooting | Confirm current service and database region choices; do not assume an India region | Viable alternative, but no clear advantage over DigitalOcean for this India-hosted deployment. |
+| Railway Hobby + MongoDB Atlas Flex | Railway $5 minimum usage + Atlas Flex usage-based pricing up to $30/month | Railway build/deploy/runtime logs, metrics and health checks; Hobby log retention is 7 days | Choose a Railway region and Atlas region close to each other; Singapore is a reasonable Asia-Pacific candidate if available for both | **Preferred initial cost-conscious setup** given low volume and tolerance for occasional recovery delays. Not database high availability. |
+| Railway + Managed MongoDB | About $20.23–$25.23/month for a single-node DB estimate; three-node DB costs more | Build/deploy/runtime logs, health checks and platform metrics | App Platform dynamic services and Managed MongoDB are listed in Bangalore (BLR); other regions may be available | Strong managed alternative; consider a three-node database if automatic failover is required. |
+| Render paid web service + MongoDB Atlas | Render web service from $7/month + Atlas plan | Deployment/runtime logs, metrics, health checks and service troubleshooting | Confirm current service and database region choices; do not assume an India region | Viable alternative, but no clear advantage over Railway for this India-hosted deployment. |
 
 Pricing is indicative and may change. Verify the selected region, exact plan, taxes, bandwidth and backup pricing in the provider's account before purchasing. Reference links:
 - Railway pricing: https://railway.com/pricing
@@ -27,26 +29,31 @@ Pricing is indicative and may change. Verify the selected region, exact plan, ta
 - MongoDB Atlas pricing: https://www.mongodb.com/pricing
 - MongoDB Flex backups: https://www.mongodb.com/docs/atlas/backup/cloud-backup/flex-cluster-backup/
 - Render API hosting: https://render.com/hosting/apis
-- DigitalOcean App Platform pricing: https://www.digitalocean.com/pricing/app-platform
-- DigitalOcean Managed Databases pricing: https://www.digitalocean.com/pricing/managed-databases
-- DigitalOcean regional availability: https://docs.digitalocean.com/platform/regional-availability/
+- Railway pricing: https://www.digitalocean.com/pricing/app-platform
+- Atlas pricing: https://www.mongodb.com/pricing
+- Railway regions: https://docs.railway.com/deployments/regions
 
-### Why DigitalOcean remains the preferred production starting point
+### Why Railway + Atlas Flex is the initial recommendation
 
-Railway + Atlas Flex can look cheaper on the headline price. However, Railway's currently documented Asia-Pacific region is Singapore, while DigitalOcean lists both dynamic App Platform and Managed MongoDB in Bangalore. MongoDB describes Flex as a development/testing option; Flex snapshots are daily, retain the last eight daily snapshots, and do not support on-demand snapshots or custom backup policies. For a live booking system holding patient contact details, the small monthly saving is not worth choosing a less suitable regional/backup setup without further validation.
+The clinic has low booking volume, can tolerate occasional delays, and wants low cost with managed operations and basic debugging. Railway Hobby is $5/month minimum and includes $5 of resource usage; additional CPU, RAM and network usage can increase the bill. Railway advertises a 99.9% availability target on Hobby, but this is not a reason to assume the whole application has a contractual end-to-end SLA. Keep the first backend deployment simple and monitor actual resource usage.
 
-Start with DigitalOcean's smallest backend size that passes a load and memory check, and the smallest Managed MongoDB tier available in BLR. The earlier planning estimate was about $5–$10/month for the backend and $15.23/month for a 1 GiB single-node MongoDB cluster, giving about $20.23–$25.23/month before domain, tax, email and optional services. Reconfirm current App Platform pricing before provisioning. A single-node database is not high availability; backups and restore testing are mandatory.
+Atlas Flex is usage-based up to $30/month and provides 5 GB storage with automatic daily snapshots retaining the last eight days. It is a shared tier with important limitations: no continuous backup/point-in-time restore, no on-demand snapshots, limited metrics/alerts, and no multi-region deployment. It is suitable only if the clinic accepts that database recovery may require restoring a snapshot and some recent changes could be lost. Do not describe it as high availability or automatic failover.
+
+If the clinic wants automatic database failover across availability zones, use Atlas Dedicated M10+ (currently advertised from $56.94/month) or a comparable managed three-node MongoDB offering. Atlas describes its dedicated replica-set architecture as three nodes distributed across availability zones with automatic failover. This changes the likely combined hosting budget to roughly $62/month or more with Railway, before usage overages, tax, domain and email. Choose this upgrade if the cost is acceptable and database uptime becomes more important than minimizing monthly spend.
+
+Use the same cloud region for the Railway backend and Atlas database wherever possible to avoid unnecessary latency and cross-region dependency. Verify region availability and price in both dashboards before creating resources.
 
 ## Target architecture
 
-- **Clinic-owned DigitalOcean account:** clinic owns billing, recovery email, MFA and the organization account. Give developers named, least-privilege team access; do not share the owner login.
-- **React frontend:** App Platform Static Site. Static assets use DigitalOcean's global CDN. The frontend may contain only public configuration such as the API base URL.
-- **FastAPI backend:** App Platform Dynamic Service in Bangalore (BLR), built from `backend/Dockerfile`. It listens on `0.0.0.0:8080`.
-- **MongoDB:** DigitalOcean Managed MongoDB in Bangalore (BLR), using a dedicated application database user, TLS and trusted-source restrictions.
+- **Clinic-owned Railway account/workspace:** clinic owns billing, recovery email and MFA. Use individual access where the selected plan supports it; do not share owner credentials.
+- **React frontend:** free static hosting (Railway static website or another static host). The frontend may contain only public configuration such as the API base URL.
+- **FastAPI backend:** Railway Hobby service built from `backend/Dockerfile`, listening on `0.0.0.0:8080`.
+- **MongoDB:** MongoDB Atlas Flex, using a dedicated database user, TLS and network access restrictions. Place it in the same or nearest available region to the Railway service.
+- **Upgrade path:** Atlas Dedicated M10+ for three-node replica-set automatic failover if/when that availability level is required.
 - **Email:** clinic-controlled email account/provider. SMTP credentials and recipient address exist only in backend runtime environment variables.
 - **Source and CI:** private GitHub repository. CI tests the branch; production credentials are not GitHub Actions secrets unless a future, reviewed deployment workflow strictly requires them.
 
-DigitalOcean's current regional availability documentation lists dynamic App Platform and Managed MongoDB in BLR. Static App Platform sites use the global CDN; BLR is listed as CDN-only for static sites. Confirm the selected plans and features in the clinic's account before purchase.
+Railway and Atlas region choices can change. Select the closest common region available for the backend and database and verify it in both dashboards before purchase. Do not place the application and database far apart unless the clinic accepts the added latency and cross-region dependency.
 
 ## Repository configuration
 
@@ -71,7 +78,7 @@ DigitalOcean's current regional availability documentation lists dynamic App Pla
 
 ## Secret handling
 
-Create backend variables in DigitalOcean App Platform component settings. Mark sensitive values **Encrypt** and set scope to **RUN_TIME** wherever supported. Do not put real values in this repository, App Spec files, Docker build arguments, frontend variables, issue comments, screenshots or chat.
+Create backend variables in Railway component settings. Mark sensitive values **Encrypt** and set scope to **RUN_TIME** wherever supported. Do not put real values in this repository, App Spec files, Docker build arguments, frontend variables, issue comments, screenshots or chat.
 
 Backend variables:
 
@@ -91,16 +98,16 @@ Backend variables:
 
 Never set `MONGO_URL`, `ADMIN_API_TOKEN`, SMTP credentials or the doctor's email in `REACT_APP_*` variables. React build variables are embedded in browser-delivered assets.
 
-## DigitalOcean account and service hardening
+## Railway account and service hardening
 
-1. The clinic creates and owns the DigitalOcean account using a clinic-controlled email address and enables MFA.
-2. Add each operator using an individual DigitalOcean team identity and minimum required role. Review access periodically and remove access promptly when no longer needed.
+1. The clinic creates and owns the Railway account using a clinic-controlled email address and enables MFA.
+2. Add each operator using an individual Railway team identity and minimum required role. Review access periodically and remove access promptly when no longer needed.
 3. Create a dedicated project for Coreacle Health production. Keep development/test resources separate.
-4. Create the backend Dynamic Service in BLR from the private repository and branch approved for release. Configure Dockerfile path `backend/Dockerfile`, port `8080`, and health check path `/api/`.
-5. Create the React Static Site from `frontend`, build command `yarn build`, output directory `build`. Configure only the public API base URL at build time.
-6. Create Managed MongoDB in BLR. Enable TLS, use a unique strong application database password, restrict trusted sources to the backend's supported private network/source configuration, and do not allow unrestricted public access.
+4. Create the backend service in the selected Railway region from the private repository and branch approved for release. Configure Dockerfile path `backend/Dockerfile`, port `8080`, and health check path `/api/`.
+5. Create a static site from `frontend`, build command `yarn build`, output directory `build`. Configure only the public API base URL at build time.
+6. Create an Atlas Flex cluster in a region close to the Railway backend. Enable TLS, use a unique strong application database password, restrict trusted sources to the backend's supported private network/source configuration, and do not allow unrestricted public access.
 7. Enable managed backups and document the retention period and recovery point. Test restoration into an isolated non-production database before launch.
-8. Add backend environment variables through the App Platform UI, encrypt every secret/private value, and keep sensitive values runtime-only.
+8. Add backend environment variables through the Railway service settings, encrypt every secret/private value, and keep sensitive values runtime-only.
 9. Set `CORS_ORIGINS` to the exact HTTPS frontend origin. Do not use wildcard origins.
 10. Configure a clinic-owned domain and HTTPS. Verify API responses and headers after deployment.
 11. Configure platform-level abuse/rate controls or a suitable edge WAF. The application's in-process limiter is best-effort and is not a substitute for shared, edge-level limits across multiple instances.
@@ -122,7 +129,7 @@ Never set `MONGO_URL`, `ADMIN_API_TOKEN`, SMTP credentials or the doctor's email
 - Verify booking and contact response bodies do not include submitted names, emails, phone numbers or message content.
 - Verify unauthorized requests to `GET /api/bookings` fail closed.
 - Verify no production secrets are present in GitHub, CI logs, Docker image layers or frontend build output.
-- Test the deployment in a separate non-production DigitalOcean project/database first.
+- Test the deployment in a separate non-production Railway project/database first.
 - Do not import or migrate real clinic bookings until access controls, backups, restore testing and clinic approval are complete.
 
 ## Upgrade path
