@@ -69,10 +69,10 @@ Stack: **React (CRA + CRACO)** frontend · **FastAPI** backend · **MongoDB** da
 | `CORS_ORIGINS` | ✅ | Comma-separated exact frontend origins; never use `*` in production. Example: `https://www.your-clinic-domain.in` |
 | `SMTP_HOST` | ✅ | `smtp.gmail.com` |
 | `SMTP_PORT` | ✅ | `587` |
-| `SMTP_USERNAME` | ✅ | `kavyaparekh97@gmail.com` (the Gmail that sends mail) |
+| `SMTP_USERNAME` | ✅ | the clinic Gmail address that sends mail |
 | `SMTP_PASSWORD` | ✅ for emails | **Gmail App Password** (16 chars) — see below. If empty, bookings still save but no email is sent. |
 | `SENDER_NAME` | optional | `Coreacle Health` |
-| `DOCTOR_EMAIL` | ✅ for doctor notifications | `kavyaparekh97@gmail.com` (where booking alerts go) |
+| `DOCTOR_EMAIL` | ✅ for doctor notifications | where booking alerts go |
 | `CLINIC_NAME` | optional | `Coreacle Health` |
 | `ADMIN_API_TOKEN` | ✅ for admin booking access | Long, randomly generated secret used only by trusted administrators to access `GET /api/bookings`. Keep it out of frontend code. |
 
@@ -84,10 +84,10 @@ CORS_ORIGINS="http://localhost:3000"
 ADMIN_API_TOKEN="generate-a-long-random-secret-and-store-it-only-on-the-server"
 SMTP_HOST="smtp.gmail.com"
 SMTP_PORT="587"
-SMTP_USERNAME="kavyaparekh97@gmail.com"
+SMTP_USERNAME="your-clinic-gmail@gmail.com"
 SMTP_PASSWORD="your-16-char-app-password"
 SENDER_NAME="Coreacle Health"
-DOCTOR_EMAIL="kavyaparekh97@gmail.com"
+DOCTOR_EMAIL="your-clinic-gmail@gmail.com"
 CLINIC_NAME="Coreacle Health"
 ```
 
@@ -119,6 +119,8 @@ Set the resulting value as `ADMIN_API_TOKEN` in the backend environment. Never p
 
 For production, set `CORS_ORIGINS` to the exact HTTPS origin(s) serving the frontend, separated by commas. Do not use `*`. The default is localhost for development only.
 
+The application includes best-effort per-process limits of 6 booking requests and 5 contact requests per hour per client IP. Because these counters are not shared across multiple workers or instances, enforce equivalent or stricter limits at your trusted production reverse proxy/API gateway. Do not trust arbitrary client-supplied `X-Forwarded-For` values when configuring IP-based limits.
+
 **Existing data cleanup:** older booking documents may already contain a `concern` field. After taking a verified database backup, remove that legacy field from the intended database using:
 
 ```javascript
@@ -128,7 +130,7 @@ db.bookings.updateMany({}, { $unset: { concern: "" } })
 This is a one-time destructive data cleanup. Confirm the database name and backup before running it; the application does not execute it automatically.
 
 ## How to get the Gmail App Password
-1. Sign in to the Google account **kavyaparekh97@gmail.com**.
+1. Sign in to the clinic's Google account (the one in `SMTP_USERNAME`).
 2. Enable **2-Step Verification**: Google Account → **Security** → **2-Step Verification**.
 3. Go to **https://myaccount.google.com/apppasswords**.
 4. Create a new app password (name it e.g. "Coreacle Website"). Google shows a **16-character** code.
@@ -160,7 +162,7 @@ Backend runs at **http://localhost:8001** (health check: `GET http://localhost:8
 Run the isolated API tests from the `backend` directory:
 
 ```bash
-pytest tests/backend_test.py -n 0
+pytest tests -n 0
 ```
 
 These tests use an in-memory fake collection and a mocked email sender; they do not call a live API, write to your clinic database, or send real emails.
@@ -184,9 +186,9 @@ All routes are prefixed with `/api`.
 | Method | Endpoint | Body | Description |
 |--------|----------|------|-------------|
 | `GET` | `/api/` | — | Health check |
-| `POST` | `/api/bookings` | `{ name, email, phone, service, preferred_date, preferred_time, mode }` | Create booking → saves to DB + emails patient & doctor |
+| `POST` | `/api/bookings` (max 6/hour per visitor) | `{ name, email, phone, service, preferred_date, preferred_time, mode }` | Create booking → saves to DB + emails patient & doctor |
 | `GET` | `/api/bookings` | `X-Admin-Token` header | List bookings (newest first); requires the server-side admin token |
-| `POST` | `/api/contact` | `{ name, email, message }` | Email a contact enquiry to the clinic; returns HTTP 503 if the recipient is not configured or email delivery fails. The message is not stored in MongoDB. |
+| `POST` | `/api/contact` (max 5/hour per visitor) | `{ name, email, message }` | Email a contact enquiry to the clinic; returns HTTP 503 if the recipient is not configured or email delivery fails. The message is not stored in MongoDB. |
 
 Quick test:
 ```bash
