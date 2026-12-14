@@ -8,8 +8,8 @@ import logging
 import secrets
 import html
 from pathlib import Path
-from pydantic import BaseModel, Field, EmailStr, ConfigDict
-from typing import List, Optional
+from pydantic import BaseModel, Field, EmailStr, ConfigDict, field_validator
+from typing import List, Optional, Literal
 import uuid
 from datetime import datetime, timezone
 import smtplib
@@ -44,13 +44,36 @@ class BookingCreate(BaseModel):
     name: str = Field(min_length=1, max_length=120)
     email: EmailStr
     phone: str = Field(min_length=7, max_length=30)
-    service: str = Field(min_length=1, max_length=120)
-    preferred_date: str = Field(min_length=10, max_length=10)
-    preferred_time: str = Field(min_length=1, max_length=30)
-    mode: str = Field(default="In-clinic", max_length=40)
+    service: Literal[
+        "Low back pain",
+        "Neck pain",
+        "Shoulder pain",
+        "Upper back pain",
+        "Hand pain",
+        "Wrist pain",
+        "Elbow pain",
+        "Hip pain",
+        "Thigh pain",
+        "Knee pain",
+        "Calf pain",
+        "Ankle and foot pain",
+        "Mat Pilates",
+    ]
+    preferred_date: str = Field(pattern=r"^\\d{4}-\\d{2}-\\d{2}$")
+    preferred_time: Literal["10:00 AM", "11:00 AM", "12:00 PM", "3:00 PM", "4:00 PM", "5:00 PM", "6:00 PM"]
+    mode: Literal["In-clinic", "Home visit", "Virtual consultation"] = "In-clinic"
     # Kept for backwards compatibility with the existing form. This free-text
     # field is deliberately never persisted or included in notification emails.
     concern: Optional[str] = Field(default="", max_length=1000)
+
+    @field_validator("preferred_date")
+    @classmethod
+    def validate_calendar_date(cls, value: str) -> str:
+        try:
+            datetime.strptime(value, "%Y-%m-%d")
+        except ValueError as exc:
+            raise ValueError("preferred_date must be a valid calendar date") from exc
+        return value
 
 
 class Booking(BaseModel):
