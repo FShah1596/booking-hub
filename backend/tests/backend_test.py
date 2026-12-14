@@ -69,7 +69,6 @@ def booking_payload(**overrides):
         "preferred_date": "2026-12-20",
         "preferred_time": "10:00 AM",
         "mode": "In-clinic",
-        "concern": "Sensitive free-text health details",
     }
     payload.update(overrides)
     return payload
@@ -128,6 +127,12 @@ def test_booking_list_requires_admin_token(api):
     assert response.status_code == 401
 
 
+def test_booking_list_rejects_non_ascii_admin_token(api):
+    client, _, _ = api
+    response = client.get("/api/bookings", headers={"X-Admin-Token": "tökën"})
+    assert response.status_code == 401
+
+
 def test_booking_list_accepts_admin_token(api):
     client, bookings, _ = api
     bookings.documents.append({
@@ -148,8 +153,26 @@ def test_booking_list_accepts_admin_token(api):
     assert response.json()[0]["id"] == "booking-1"
 
 
-def test_contact_message_is_not_persisted(api):
+def test_contact_message_returns_error_when_email_fails(api, monkeypatch):
     client, _, contacts = api
+    monkeypatch.setattr(server, "DOCTOR_EMAIL", "clinic@example.com")
+    response = client.post("/api/contact", json={
+        "name": "Website Visitor",
+        "email": "visitor@example.com",
+        "message": "Please contact me.",
+    })
+    assert response.status_code == 503
+    assert contacts.documents == []
+
+
+def test_contact_message_returns_success_only_after_email_acceptance(api, monkeypatch):
+    client, _, contacts = api
+    monkeypatch.setattr(server, "DOCTOR_EMAIL", "clinic@example.com")
+
+    async def successful_send(*args, **kwargs):
+        return True
+
+    monkeypatch.setattr(server, "_send", successful_send)
     response = client.post("/api/contact", json={
         "name": "Website Visitor",
         "email": "visitor@example.com",
