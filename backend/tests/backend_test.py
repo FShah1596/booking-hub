@@ -129,7 +129,7 @@ def test_booking_list_requires_admin_token(api):
 
 def test_booking_list_rejects_non_ascii_admin_token(api):
     client, _, _ = api
-    response = client.get("/api/bookings", headers={"X-Admin-Token": "tökën"})
+    response = client.get("/api/bookings", headers={"X-Admin-Token": b"t\xf6k\xe9n"})
     assert response.status_code == 401
 
 
