@@ -83,12 +83,14 @@ def test_health_endpoint(api):
     assert response.json()["message"] == "Coreacle Health API"
 
 
-def test_booking_keeps_appointment_fields_but_discards_concern(api):
+def test_booking_response_does_not_expose_patient_pii(api):
     client, bookings, _ = api
     response = client.post("/api/bookings", json=booking_payload())
     assert response.status_code == 200
-    assert response.json()["name"] == "Test Patient"
-    assert "concern" not in response.json()
+    body = response.json()
+    assert body["message"] == "Your appointment request has been received."
+    assert body["booking_reference"] == bookings.documents[0]["id"]
+    assert not {"name", "email", "phone", "service", "preferred_date", "preferred_time", "mode", "email_sent"} & body.keys()
     assert len(bookings.documents) == 1
     assert "concern" not in bookings.documents[0]
 
@@ -181,7 +183,9 @@ def test_contact_message_returns_success_only_after_email_acceptance(api, monkey
         "message": "Please contact me.",
     })
     assert response.status_code == 200
-    assert response.json()["message"] == "Please contact me."
+    assert response.json() == {"message": "Your message has been sent to the clinic."}
+    assert "visitor@example.com" not in response.text
+    assert "Please contact me." not in response.text
     assert contacts.documents == []
 
 
