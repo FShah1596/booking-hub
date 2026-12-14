@@ -25,7 +25,6 @@ const empty = {
   preferred_date: "",
   preferred_time: "",
   mode: "In-clinic",
-  concern: "",
 };
 
 const inputCls =
@@ -199,13 +198,6 @@ export const Booking = () => {
                       ))}
                     </SelectContent>
                   </Select>
-                </div>
-
-                <div className="sm:col-span-2">
-                  <label className="text-sm text-[#5B6358] mb-1.5 block">What brings you in? (optional)</label>
-                  <textarea data-testid="booking-concern" rows={3} className={inputCls}
-                    value={form.concern} onChange={(e) => set("concern", e.target.value)}
-                    placeholder="Briefly describe your pain or goal..." />
                 </div>
 
                 <button
