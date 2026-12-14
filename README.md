@@ -73,13 +73,15 @@ Stack: **React (CRA + CRACO)** frontend · **FastAPI** backend · **MongoDB** da
 | `SMTP_PASSWORD` | ✅ for emails | **Gmail App Password** (16 chars) — see below. If empty, bookings still save but no email is sent. |
 | `SENDER_NAME` | optional | `Coreacle Health` |
 | `DOCTOR_EMAIL` | ✅ for doctor notifications | `kavyaparekh97@gmail.com` (where booking alerts go) |
-| `CLINIC_NAME` | optional | `Coreacle Health` |\n| `ADMIN_API_TOKEN` | ✅ for admin booking access | Long, randomly generated secret used only by trusted administrators to access `GET /api/bookings`. Keep it out of frontend code. |
+| `CLINIC_NAME` | optional | `Coreacle Health` |
+| `ADMIN_API_TOKEN` | ✅ for admin booking access | Long, randomly generated secret used only by trusted administrators to access `GET /api/bookings`. Keep it out of frontend code. |
 
 Example `backend/.env`:
 ```env
 MONGO_URL="mongodb://localhost:27017"
 DB_NAME="coreacle"
-CORS_ORIGINS="http://localhost:3000"\nADMIN_API_TOKEN="generate-a-long-random-secret-and-store-it-only-on-the-server"
+CORS_ORIGINS="http://localhost:3000"
+ADMIN_API_TOKEN="generate-a-long-random-secret-and-store-it-only-on-the-server"
 SMTP_HOST="smtp.gmail.com"
 SMTP_PORT="587"
 SMTP_USERNAME="kavyaparekh97@gmail.com"
@@ -100,7 +102,7 @@ REACT_APP_BACKEND_URL=http://localhost:8001
 ```
 
 ### Tokens summary
-- The **only external credential** this app needs is a **Gmail App Password** (for sending emails).
+- The backend uses a **Gmail App Password** for email delivery and a separate **`ADMIN_API_TOKEN`** to protect administrator access.
 - No Stripe / OAuth / third-party API keys are used. Admin booking-list access is protected by a server-side `ADMIN_API_TOKEN`; it is not a public website login.
 
 ---
@@ -182,17 +184,17 @@ All routes are prefixed with `/api`.
 | Method | Endpoint | Body | Description |
 |--------|----------|------|-------------|
 | `GET` | `/api/` | — | Health check |
-| `POST` | `/api/bookings` | `{ name, email, phone, service, preferred_date, preferred_time, mode, concern }` | Create booking → saves to DB + emails patient & doctor |
+| `POST` | `/api/bookings` | `{ name, email, phone, service, preferred_date, preferred_time, mode }` | Create booking → saves to DB + emails patient & doctor |
 | `GET` | `/api/bookings` | `X-Admin-Token` header | List bookings (newest first); requires the server-side admin token |
-| `POST` | `/api/contact` | `{ name, email, message }` | Forward a contact enquiry to the clinic by email; message is not stored in MongoDB |
+| `POST` | `/api/contact` | `{ name, email, message }` | Email a contact enquiry to the clinic; returns HTTP 503 if the recipient is not configured or email delivery fails. The message is not stored in MongoDB. |
 
 Quick test:
 ```bash
 curl -X POST http://localhost:8001/api/bookings \
   -H "Content-Type: application/json" \
-  -d '{"name":"Test","email":"you@example.com","phone":"+91...","service":"Manual Therapy","preferred_date":"2026-12-20","preferred_time":"11:00 AM","mode":"In-clinic","concern":"back pain"}'
+  -d '{"name":"Test","email":"you@example.com","phone":"+91...","service":"Low back pain","preferred_date":"2026-12-20","preferred_time":"11:00 AM","mode":"In-clinic"}'
 ```
-Response includes `email_sent: true/false` (false if `SMTP_PASSWORD` is not set). The optional `concern` field remains in the form request for UI compatibility but is not stored in MongoDB or included in booking emails. The booking list endpoint requires `X-Admin-Token`.
+Response includes `email_sent: true/false` (false if `SMTP_PASSWORD` is not set). The booking form sends only the predefined service selection and appointment details; it does not collect a free-text concern. The booking list endpoint requires `X-Admin-Token`.
 
 ---
 
@@ -209,7 +211,7 @@ Change values there and the site updates automatically (hot reload in dev).
 ---
 
 ## Troubleshooting
-- **Emails not sending** → `SMTP_PASSWORD` missing/incorrect, or 2-Step Verification not enabled on the Gmail account. Bookings still save; check backend logs for the SMTP error.
+- **Emails not sending** → `SMTP_PASSWORD` missing/incorrect, or 2-Step Verification not enabled on the Gmail account. Bookings still save; contact submissions return HTTP 503 if email delivery fails. Backend logs record only the exception type, not recipient addresses or provider error text.
 - **Frontend can't reach backend** → verify `REACT_APP_BACKEND_URL` matches where the backend runs; restart `yarn start` after changing `.env`.
 - **MongoDB connection error** → ensure MongoDB is running and `MONGO_URL` is correct.
 - **Blank page after restart** → give services a few seconds to compile, then refresh.
