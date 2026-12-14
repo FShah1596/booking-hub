@@ -51,6 +51,8 @@ def api(monkeypatch):
     contacts = FakeCollection()
     monkeypatch.setattr(server, "db", SimpleNamespace(bookings=bookings, contacts=contacts))
     monkeypatch.setattr(server, "ADMIN_API_TOKEN", "test-admin-token")
+    monkeypatch.setattr(server, "DOCTOR_EMAIL", "doctor@example.com")
+    server._hits.clear()
 
     async def fake_send(*args, **kwargs):
         return False
@@ -182,6 +184,19 @@ def test_contact_message_returns_success_only_after_email_acceptance(api, monkey
     assert response.json()["message"] == "Please contact me."
     assert contacts.documents == []
 
+
+
+def test_booking_endpoint_is_rate_limited(api):
+    client, _, _ = api
+    codes = [client.post("/api/bookings", json=booking_payload()).status_code for _ in range(7)]
+    assert codes[:6] == [200] * 6 and codes[6] == 429
+
+
+def test_contact_endpoint_is_rate_limited(api):
+    client, _, _ = api
+    body = {"name": "V", "email": "v@example.com", "message": "hi"}
+    codes = [client.post("/api/contact", json=body).status_code for _ in range(6)]
+    assert codes[:5] == [200] * 5 and codes[5] == 429
 
 def test_email_templates_escape_untrusted_html():
     booking = server.Booking(
