@@ -146,10 +146,22 @@ Make sure MongoDB is running locally (default `mongodb://localhost:27017`), or s
 cd backend
 python -m venv venv && source venv/bin/activate   # (Windows: venv\Scripts\activate)
 pip install -r requirements.txt
+# For local development and tests, install test tools too:
+pip install -r requirements-dev.txt
 # create backend/.env as shown above
 uvicorn server:app --host 0.0.0.0 --port 8001 --reload
 ```
 Backend runs at **http://localhost:8001** (health check: `GET http://localhost:8001/api/`).
+
+### 2a. Backend tests
+
+Run the isolated API tests from the `backend` directory:
+
+```bash
+pytest tests/backend_test.py -n 0
+```
+
+These tests use an in-memory fake collection and a mocked email sender; they do not call a live API, write to your clinic database, or send real emails.
 
 ### 3. Frontend (React)
 ```bash
