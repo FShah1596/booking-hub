@@ -68,7 +68,7 @@ def booking_payload(**overrides):
         "email": "patient@example.com",
         "phone": "+91 99999 00000",
         "service": "Low back pain",
-        "preferred_date": "2026-12-20",
+        "preferred_date": "2026-12-15",
         "preferred_time": "10:00 AM",
         "mode": "In-clinic",
     }
@@ -111,6 +111,43 @@ def test_booking_rejects_service_not_in_dropdown(api):
 def test_booking_rejects_time_not_in_dropdown(api):
     client, _, _ = api
     response = client.post("/api/bookings", json=booking_payload(preferred_time="9:30 AM"))
+    assert response.status_code == 422
+
+
+def test_booking_rejects_time_outside_selected_day_schedule(api):
+    client, _, _ = api
+    # Tuesday permits 10 AM–1 PM, not the afternoon schedule.
+    response = client.post(
+        "/api/bookings",
+        json=booking_payload(preferred_date="2026-12-15", preferred_time="4:00 PM"),
+    )
+    assert response.status_code == 422
+
+
+@pytest.mark.parametrize(
+    ("date", "time"),
+    [
+        ("2026-12-15", "1:00 PM"),  # Tuesday, end of morning window
+        ("2026-12-14", "7:00 PM"),  # Monday, end of afternoon window
+        ("2026-12-17", "10:00 AM"), # Thursday
+        ("2026-12-18", "4:00 PM"),  # Friday
+    ],
+)
+def test_booking_accepts_times_for_selected_day_schedule(api, date, time):
+    client, _, _ = api
+    response = client.post(
+        "/api/bookings",
+        json=booking_payload(preferred_date=date, preferred_time=time),
+    )
+    assert response.status_code == 200
+
+
+def test_booking_rejects_sunday_booking(api):
+    client, _, _ = api
+    response = client.post(
+        "/api/bookings",
+        json=booking_payload(preferred_date="2026-12-20", preferred_time="10:00 AM"),
+    )
     assert response.status_code == 422
 
 
@@ -213,7 +250,7 @@ def test_email_templates_escape_untrusted_html():
         email="patient@example.com",
         phone="+91 99999 00000",
         service="<script>alert(1)</script>",
-        preferred_date="2026-12-20",
+        preferred_date="2026-12-15",
         preferred_time="10:00 AM",
         mode="In-clinic",
     )
