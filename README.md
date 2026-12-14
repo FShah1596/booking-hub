@@ -196,7 +196,7 @@ curl -X POST http://localhost:8001/api/bookings \
   -H "Content-Type: application/json" \
   -d '{"name":"Test","email":"you@example.com","phone":"+91...","service":"Low back pain","preferred_date":"2026-12-20","preferred_time":"11:00 AM","mode":"In-clinic"}'
 ```
-Response includes `email_sent: true/false` (false if `SMTP_PASSWORD` is not set). The booking form sends only the predefined service selection and appointment details; it does not collect a free-text concern. The booking list endpoint requires `X-Admin-Token`.
+The public response contains only a confirmation message and a random booking reference; it does not return patient name, email, phone, appointment details, or internal email-delivery state. The booking form sends only the predefined service selection and appointment details; it does not collect a free-text concern. The booking list endpoint requires `X-Admin-Token` and must never be called directly from the public frontend.
 
 ---
 
@@ -211,6 +211,14 @@ Almost all site text lives in **`frontend/src/data/content.js`**:
 Change values there and the site updates automatically (hot reload in dev).
 
 ---
+
+## Production hosting preparation
+
+The production hosting target is DigitalOcean App Platform in Bangalore (BLR) for the FastAPI service, with DigitalOcean Managed MongoDB in BLR. The React frontend is a static site; DigitalOcean serves static assets through its global CDN. See [docs/DEPLOYMENT_DIGITALOCEAN.md](docs/DEPLOYMENT_DIGITALOCEAN.md) for the security checklist and manual setup sequence.
+
+The backend container definition is [backend/Dockerfile](backend/Dockerfile). It runs as a non-root user and listens on port 8080. No App Platform resources, databases, domains, production environment variables, or deployments are created by repository changes.
+
+**Admin access warning:** `X-Admin-Token` is currently a shared bearer-token mechanism, not individual staff authentication. Do not expose the booking-list endpoint through a public admin UI or distribute one shared token among staff. Before production staff access, implement individual accounts, MFA, roles, short-lived sessions, and audit logging, or put the endpoint behind a separately authenticated private access layer.
 
 ## Troubleshooting
 - **Emails not sending** → `SMTP_PASSWORD` missing/incorrect, or 2-Step Verification not enabled on the Gmail account. Bookings still save; contact submissions return HTTP 503 if email delivery fails. Backend logs record only the exception type, not recipient addresses or provider error text.
