@@ -19,7 +19,7 @@
 | Option | Indicative starting cost | Debugging | India-region consideration | Assessment |
 |---|---:|---|---|---|
 | Railway Hobby + MongoDB Atlas Flex | Railway $5 minimum usage + Atlas Flex usage-based pricing up to $30/month | Railway build/deploy/runtime logs, metrics and health checks; Hobby log retention is 7 days | Choose a Railway region and Atlas region close to each other; Singapore is a reasonable Asia-Pacific candidate if available for both | **Preferred initial cost-conscious setup** given low volume and tolerance for occasional recovery delays. Not database high availability. |
-| Railway + Managed MongoDB | About $20.23–$25.23/month for a single-node DB estimate; three-node DB costs more | Build/deploy/runtime logs, health checks and platform metrics | App Platform dynamic services and Managed MongoDB are listed in Bangalore (BLR); other regions may be available | Strong managed alternative; consider a three-node database if automatic failover is required. |
+| DigitalOcean App Platform + Managed MongoDB | About $20.23–$25.23/month for the single-node estimate; three-node database costs more | Build/deploy/runtime logs, health checks and platform metrics | Bangalore (BLR) is listed for dynamic services and Managed MongoDB | Managed alternative if the clinic prefers DigitalOcean; compare the cost of a three-node tier before choosing it. |
 | Render paid web service + MongoDB Atlas | Render web service from $7/month + Atlas plan | Deployment/runtime logs, metrics, health checks and service troubleshooting | Confirm current service and database region choices; do not assume an India region | Viable alternative, but no clear advantage over Railway for this India-hosted deployment. |
 
 Pricing is indicative and may change. Verify the selected region, exact plan, taxes, bandwidth and backup pricing in the provider's account before purchasing. Reference links:
@@ -29,9 +29,9 @@ Pricing is indicative and may change. Verify the selected region, exact plan, ta
 - MongoDB Atlas pricing: https://www.mongodb.com/pricing
 - MongoDB Flex backups: https://www.mongodb.com/docs/atlas/backup/cloud-backup/flex-cluster-backup/
 - Render API hosting: https://render.com/hosting/apis
-- Railway pricing: https://www.digitalocean.com/pricing/app-platform
-- Atlas pricing: https://www.mongodb.com/pricing
-- Railway regions: https://docs.railway.com/deployments/regions
+- DigitalOcean App Platform pricing: https://www.digitalocean.com/pricing/app-platform
+- DigitalOcean Managed Databases pricing: https://www.digitalocean.com/pricing/managed-databases
+- DigitalOcean regional availability: https://docs.digitalocean.com/platform/regional-availability/
 
 ### Why Railway + Atlas Flex is the initial recommendation
 
@@ -66,7 +66,7 @@ Railway and Atlas region choices can change. Select the closest common region av
 
 ## Basic debugging and operations (no Sentry initially)
 
-1. Use App Platform build and deployment logs to diagnose failed builds and releases.
+1. Use Railway build and deployment logs to diagnose failed builds and releases.
 2. Use runtime logs to diagnose backend startup and request failures. Keep logs concise and structured.
 3. Keep the existing `GET /api/` health endpoint and configure the platform health check to use it.
 4. Use GitHub Actions to run backend tests on every branch push and before any release. Run the frontend production build in CI as well.
@@ -78,7 +78,7 @@ Railway and Atlas region choices can change. Select the closest common region av
 
 ## Secret handling
 
-Create backend variables in Railway component settings. Mark sensitive values **Encrypt** and set scope to **RUN_TIME** wherever supported. Do not put real values in this repository, App Spec files, Docker build arguments, frontend variables, issue comments, screenshots or chat.
+Create backend variables in Railway service settings. Mark sensitive values **Encrypt** and set scope to **RUN_TIME** wherever supported. Do not put real values in this repository, App Spec files, Docker build arguments, frontend variables, issue comments, screenshots or chat.
 
 Backend variables:
 
@@ -129,7 +129,7 @@ Never set `MONGO_URL`, `ADMIN_API_TOKEN`, SMTP credentials or the doctor's email
 - Verify booking and contact response bodies do not include submitted names, emails, phone numbers or message content.
 - Verify unauthorized requests to `GET /api/bookings` fail closed.
 - Verify no production secrets are present in GitHub, CI logs, Docker image layers or frontend build output.
-- Test the deployment in a separate non-production Railway project/database first.
+- Test the deployment in a separate non-production Railway project and Atlas database first.
 - Do not import or migrate real clinic bookings until access controls, backups, restore testing and clinic approval are complete.
 
 ## Upgrade path
