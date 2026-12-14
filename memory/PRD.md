@@ -6,7 +6,7 @@ Website for physiotherapist Dr Kavya Parekh ("Coreacle Physio", Ghatkopar West, 
 ## User Personas
 - Prospective patient with pain/injury seeking a trustworthy, UK-trained physiotherapist.
 - Returning patient wanting quick booking + contact.
-- Doctor (Dr Kavya) receiving booking notifications by email at kavyaparekh97@gmail.com.
+- Doctor (Dr Kavya) receiving booking notifications by email.
 
 ## Core Requirements (static)
 - Content-rich single-page site: Hero, Credentials bar, About, Manifesto (method), Statement marquee, Services/Specialities, Certificates, Testimonials, Awareness, FAQ, Booking, Contact + map, Footer.
@@ -18,7 +18,7 @@ Website for physiotherapist Dr Kavya Parekh ("Coreacle Physio", Ghatkopar West, 
 - Later: Real UK credentials (NHS London, MSc UK, HCPC, APPI Pilates, BPTH-MUHS, MOTPT/CKTP/CDNT); expanded 12 specialities; premium gold accent + animated credentials marquee.
 - 5 real Google reviews with "Read full review" dialog.
 - Navigation rebuilt as native anchors + JS smooth scroll + scroll-margin (verified working; preview visual-edit overlay can mask clicks in the editor canvas — works in a real tab/deployed).
-- Email provider switched Resend → Gmail SMTP (smtplib, async via to_thread). DOCTOR_EMAIL=kavyaparekh97@gmail.com.
+- Email provider switched Resend → Gmail SMTP (smtplib, async via to_thread). DOCTOR_EMAIL is configured via an environment variable.
 - Award-worthy motion: Lenis smooth scroll, kinetic hero (masked line reveal + image parallax), numbered Manifesto chapters (#approach), editorial StatementMarquee, scroll-reveals throughout.
 - Tested: iterations 1–5 all pass (backend 7/7, frontend booking + modal + nav + new sections, 0 console errors).
 

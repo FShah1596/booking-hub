@@ -14,7 +14,17 @@ import { CONCERNS, COUNTRY_CODES, CLINIC } from "../data/content";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
-const TIMES = ["10:00 AM", "11:00 AM", "12:00 PM", "3:00 PM", "4:00 PM", "5:00 PM", "6:00 PM"];
+const MORNING_DAYS = new Set([2, 4, 6]); // Tuesday, Thursday, Saturday
+const AFTERNOON_DAYS = new Set([1, 3, 5]); // Monday, Wednesday, Friday
+
+const getAvailableTimes = (date) => {
+  if (!date) return [];
+  // Parse as a local calendar date to avoid UTC date shifts.
+  const day = new Date(`${date}T00:00:00`).getDay();
+  if (MORNING_DAYS.has(day)) return ["10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM"];
+  if (AFTERNOON_DAYS.has(day)) return ["4:00 PM", "5:00 PM", "6:00 PM", "7:00 PM"];
+  return [];
+};
 const MODES = ["In-clinic", "Home visit", "Virtual consultation"];
 
 const empty = {
@@ -25,7 +35,6 @@ const empty = {
   preferred_date: "",
   preferred_time: "",
   mode: "In-clinic",
-  concern: "",
 };
 
 const inputCls =
@@ -40,6 +49,7 @@ export const Booking = () => {
   const [done, setDone] = useState(false);
 
   const set = (k, v) => setForm((f) => ({ ...f, [k]: v }));
+  const availableTimes = getAvailableTimes(form.preferred_date);
 
   const submit = async (e) => {
     e.preventDefault();
@@ -51,7 +61,7 @@ export const Booking = () => {
     try {
       await axios.post(`${API}/bookings`, { ...form, phone: `${dial} ${form.phone.trim()}` });
       setDone(true);
-      toast.success("Appointment request sent! Check your email for confirmation.");
+      toast.success("Appointment request received. Our team will contact you to confirm.");
       setForm(empty);
     } catch (err) {
       toast.error("Something went wrong. Please try again or call us.");
@@ -73,8 +83,8 @@ export const Booking = () => {
                 Let's plan your recovery
               </h2>
               <p className="mt-4 text-[#FDFBF7]/85 leading-relaxed text-sm">
-                Share your details and preferred time. You and our team will both receive an
-                email, and we'll confirm your slot personally.
+                Share your details and preferred time. Our team will review your request
+                and contact you to confirm your slot.
               </p>
 
               <div className="mt-10 space-y-5 text-[#FDFBF7]/90 text-sm">
@@ -102,8 +112,8 @@ export const Booking = () => {
                 <CheckCircle2 size={56} className="text-[#8B957E] mb-5" strokeWidth={1.5} />
                 <h3 className="font-serif-display text-3xl text-[#2D332A]">Request received 🌿</h3>
                 <p className="mt-3 text-[#5B6358] max-w-sm">
-                  Thank you! A confirmation email is on its way. We'll reach out shortly to
-                  finalise your appointment.
+                  Thank you! Your request has been received. Our team will contact you to
+                  finalise your appointment. If you don't receive an email, please call the clinic.
                 </p>
                 <button
                   data-testid="booking-again-btn"
@@ -171,16 +181,16 @@ export const Booking = () => {
                   <label className="text-sm text-[#5B6358] mb-1.5 block">Preferred date *</label>
                   <input data-testid="booking-date" type="date" min={new Date().toISOString().split("T")[0]}
                     className={inputCls} value={form.preferred_date}
-                    onChange={(e) => set("preferred_date", e.target.value)} />
+                    onChange={(e) => setForm((f) => ({ ...f, preferred_date: e.target.value, preferred_time: "" }))} />
                 </div>
                 <div>
                   <label className="text-sm text-[#5B6358] mb-1.5 block">Preferred time *</label>
-                  <Select value={form.preferred_time} onValueChange={(v) => set("preferred_time", v)}>
+                  <Select value={form.preferred_time} onValueChange={(v) => set("preferred_time", v)} disabled={!availableTimes.length}>
                     <SelectTrigger data-testid="booking-time" className={selectCls}>
-                      <SelectValue placeholder="Pick a time" />
+                      <SelectValue placeholder={form.preferred_date ? (availableTimes.length ? "Pick a time" : "No slots available on this day") : "Select a date first"} />
                     </SelectTrigger>
                     <SelectContent>
-                      {TIMES.map((t) => (
+                      {availableTimes.map((t) => (
                         <SelectItem key={t} value={t}>{t}</SelectItem>
                       ))}
                     </SelectContent>
@@ -199,13 +209,6 @@ export const Booking = () => {
                       ))}
                     </SelectContent>
                   </Select>
-                </div>
-
-                <div className="sm:col-span-2">
-                  <label className="text-sm text-[#5B6358] mb-1.5 block">What brings you in? (optional)</label>
-                  <textarea data-testid="booking-concern" rows={3} className={inputCls}
-                    value={form.concern} onChange={(e) => set("concern", e.target.value)}
-                    placeholder="Briefly describe your pain or goal..." />
                 </div>
 
                 <button
