@@ -50,7 +50,7 @@ export const Booking = () => {
     try {
       await axios.post(`${API}/bookings`, { ...form, phone: `${dial} ${form.phone.trim()}` });
       setDone(true);
-      toast.success("Appointment request sent! Check your email for confirmation.");
+      toast.success("Appointment request received. Our team will contact you to confirm.");
       setForm(empty);
     } catch (err) {
       toast.error("Something went wrong. Please try again or call us.");
@@ -72,8 +72,8 @@ export const Booking = () => {
                 Let's plan your recovery
               </h2>
               <p className="mt-4 text-[#FDFBF7]/85 leading-relaxed text-sm">
-                Share your details and preferred time. You and our team will both receive an
-                email, and we'll confirm your slot personally.
+                Share your details and preferred time. Our team will review your request
+                and contact you to confirm your slot.
               </p>
 
               <div className="mt-10 space-y-5 text-[#FDFBF7]/90 text-sm">
@@ -101,8 +101,8 @@ export const Booking = () => {
                 <CheckCircle2 size={56} className="text-[#8B957E] mb-5" strokeWidth={1.5} />
                 <h3 className="font-serif-display text-3xl text-[#2D332A]">Request received 🌿</h3>
                 <p className="mt-3 text-[#5B6358] max-w-sm">
-                  Thank you! A confirmation email is on its way. We'll reach out shortly to
-                  finalise your appointment.
+                  Thank you! Your request has been received. Our team will contact you to
+                  finalise your appointment. If you don't receive an email, please call the clinic.
                 </p>
                 <button
                   data-testid="booking-again-btn"
