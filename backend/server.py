@@ -104,6 +104,15 @@ class ContactCreate(BaseModel):
     message: str = Field(min_length=1, max_length=2000)
 
 
+class BookingCreatedResponse(BaseModel):
+    message: str
+    booking_reference: str
+
+
+class ContactAcceptedResponse(BaseModel):
+    message: str
+
+
 async def require_admin(x_admin_token: str = Header(default="", alias="X-Admin-Token")):
     # Fail closed: never expose the booking list if an admin token has not
     # been configured in the deployment environment.
@@ -221,7 +230,7 @@ async def root():
     return {"message": "Coreacle Health API"}
 
 
-@api_router.post("/bookings", response_model=Booking)
+@api_router.post("/bookings", response_model=BookingCreatedResponse)
 async def create_booking(payload: BookingCreate, request: Request):
     _rate_limit(request, "booking", limit=6, window_seconds=3600)
     # BookingCreate has no free-text concern field; extra client fields are ignored.
@@ -240,8 +249,11 @@ async def create_booking(payload: BookingCreate, request: Request):
     )
     if patient_ok:
         await db.bookings.update_one({"id": booking.id}, {"$set": {"email_sent": True}})
-        booking.email_sent = True
-    return booking
+    # Never echo patient PII or internal delivery state to the public browser.
+    return BookingCreatedResponse(
+        message="Your appointment request has been received.",
+        booking_reference=booking.id,
+    )
 
 
 @api_router.get("/bookings", response_model=List[Booking], dependencies=[Depends(require_admin)])
@@ -250,7 +262,7 @@ async def list_bookings():
     return [Booking(**d) for d in docs]
 
 
-@api_router.post("/contact", response_model=ContactMessage)
+@api_router.post("/contact", response_model=ContactAcceptedResponse)
 async def create_contact(payload: ContactCreate, request: Request):
     _rate_limit(request, "contact", limit=5, window_seconds=3600)
     msg = ContactMessage(**payload.model_dump())
@@ -265,7 +277,8 @@ async def create_contact(payload: ContactCreate, request: Request):
     )
     if not delivered:
         raise HTTPException(status_code=503, detail="Contact service is temporarily unavailable")
-    return msg
+    # Do not echo the submitted name, email address, or message in the response.
+    return ContactAcceptedResponse(message="Your message has been sent to the clinic.")
 
 
 app.include_router(api_router)
