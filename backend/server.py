@@ -208,7 +208,7 @@ async def list_bookings():
 @api_router.post("/contact", response_model=ContactMessage)
 async def create_contact(payload: ContactCreate):
     msg = ContactMessage(**payload.model_dump())
-    await db.contacts.insert_one(msg.model_dump())
+    # Contact enquiries are forwarded by email but are not retained in MongoDB.
     if DOCTOR_EMAIL:
         await _send(
             DOCTOR_EMAIL,
