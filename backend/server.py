@@ -59,7 +59,7 @@ class BookingCreate(BaseModel):
         "Ankle and foot pain",
         "Mat Pilates",
     ]
-    preferred_date: str = Field(pattern=r"^\\d{4}-\\d{2}-\\d{2}$")
+    preferred_date: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
     preferred_time: Literal["10:00 AM", "11:00 AM", "12:00 PM", "3:00 PM", "4:00 PM", "5:00 PM", "6:00 PM"]
     mode: Literal["In-clinic", "Home visit", "Virtual consultation"] = "In-clinic"
     # Kept for backwards compatibility with the existing form. This free-text
