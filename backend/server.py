@@ -1,4 +1,4 @@
-from fastapi import FastAPI, APIRouter, HTTPException, Header, Depends
+from fastapi import FastAPI, APIRouter, HTTPException, Header, Depends, Request
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -7,6 +7,8 @@ import asyncio
 import logging
 import secrets
 import html
+import time
+from collections import deque
 from pathlib import Path
 from pydantic import BaseModel, Field, EmailStr, ConfigDict, field_validator
 from typing import List, Optional, Literal
@@ -112,6 +114,30 @@ async def require_admin(x_admin_token: str = Header(default="", alias="X-Admin-T
     return True
 
 
+# Best-effort per-process limiter. Production must also enforce limits at the trusted
+# reverse proxy/API gateway so counters are shared across workers and instances.
+_hits = {}
+_MAX_RATE_LIMIT_KEYS = 10000
+
+
+def _rate_limit(request: Request, bucket: str, limit: int, window_seconds: int) -> None:
+    ip = request.client.host if request.client else "unknown"
+    now = time.monotonic()
+    expired_before = now - window_seconds
+    for key, timestamps in list(_hits.items()):
+        while timestamps and timestamps[0] <= expired_before:
+            timestamps.popleft()
+        if not timestamps:
+            _hits.pop(key, None)
+    key = (bucket, ip)
+    if key not in _hits and len(_hits) >= _MAX_RATE_LIMIT_KEYS:
+        _hits.pop(next(iter(_hits)))
+    timestamps = _hits.setdefault(key, deque())
+    if len(timestamps) >= limit:
+        raise HTTPException(status_code=429, detail="Too many requests. Please try again later.")
+    timestamps.append(now)
+
+
 # ---------- Email helpers ----------
 def _escape(value: str) -> str:
     return html.escape(str(value), quote=True)
@@ -196,10 +222,10 @@ async def root():
 
 
 @api_router.post("/bookings", response_model=Booking)
-async def create_booking(payload: BookingCreate):
-    # Explicitly select persisted fields so optional free-text concern is not
-    # retained, even though the existing UI continues to submit it.
-    booking = Booking(**payload.model_dump(exclude={"concern"}))
+async def create_booking(payload: BookingCreate, request: Request):
+    _rate_limit(request, "booking", limit=6, window_seconds=3600)
+    # BookingCreate has no free-text concern field; extra client fields are ignored.
+    booking = Booking(**payload.model_dump())
     await db.bookings.insert_one(booking.model_dump())
 
     patient_ok = await _send(
@@ -225,7 +251,8 @@ async def list_bookings():
 
 
 @api_router.post("/contact", response_model=ContactMessage)
-async def create_contact(payload: ContactCreate):
+async def create_contact(payload: ContactCreate, request: Request):
+    _rate_limit(request, "contact", limit=5, window_seconds=3600)
     msg = ContactMessage(**payload.model_dump())
     # Contact enquiries are not retained in MongoDB. Do not report success
     # unless the clinic email provider accepted the message for delivery.
