@@ -18,7 +18,7 @@ def _server_choices(field):
 
 
 def _js_list(source, declaration):
-    match = re.search(declaration + r"\s*=\s*\\[(.*?)\\];", source, re.S)
+    match = re.search(declaration + r"\s*=\s*\[(.*?)\];", source, re.S)
     assert match, f"Could not find {declaration} array in frontend source"
     return re.findall(r'"([^"]+)"', match.group(1))
 
