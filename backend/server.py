@@ -107,7 +107,7 @@ async def require_admin(x_admin_token: str = Header(default="", alias="X-Admin-T
     # been configured in the deployment environment.
     if not ADMIN_API_TOKEN:
         raise HTTPException(status_code=503, detail="Admin access is not configured")
-    if not secrets.compare_digest(x_admin_token, ADMIN_API_TOKEN):
+    if not secrets.compare_digest(x_admin_token.encode("utf-8"), ADMIN_API_TOKEN.encode("utf-8")):
         raise HTTPException(status_code=401, detail="Unauthorized")
     return True
 
@@ -182,10 +182,10 @@ async def _send(to_email: str, subject: str, html_body: str) -> bool:
     try:
         await asyncio.to_thread(_send_sync, to_email, subject, html_body)
         return True
-    except Exception:
-        # Do not log recipient addresses, message content, or provider errors
-        # that may contain personal data.
-        logger.exception("Email delivery failed")
+    except Exception as exc:
+        # Avoid logging exception messages or tracebacks: SMTP errors can
+        # include patient/recipient addresses supplied to the mail provider.
+        logger.error("Email delivery failed (exception type: %s)", type(exc).__name__)
         return False
 
 
@@ -227,13 +227,17 @@ async def list_bookings():
 @api_router.post("/contact", response_model=ContactMessage)
 async def create_contact(payload: ContactCreate):
     msg = ContactMessage(**payload.model_dump())
-    # Contact enquiries are forwarded by email but are not retained in MongoDB.
-    if DOCTOR_EMAIL:
-        await _send(
-            DOCTOR_EMAIL,
-            "New website contact message",
-            f"<p><strong>{_escape(msg.name)}</strong> ({_escape(msg.email)}) wrote:</p><p>{_escape(msg.message)}</p>",
-        )
+    # Contact enquiries are not retained in MongoDB. Do not report success
+    # unless the clinic email provider accepted the message for delivery.
+    if not DOCTOR_EMAIL:
+        raise HTTPException(status_code=503, detail="Contact service is temporarily unavailable")
+    delivered = await _send(
+        DOCTOR_EMAIL,
+        "New website contact message",
+        f"<p><strong>{_escape(msg.name)}</strong> ({_escape(msg.email)}) wrote:</p><p>{_escape(msg.message)}</p>",
+    )
+    if not delivered:
+        raise HTTPException(status_code=503, detail="Contact service is temporarily unavailable")
     return msg
 
 
