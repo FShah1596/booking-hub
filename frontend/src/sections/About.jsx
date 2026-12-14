@@ -25,7 +25,7 @@ export const About = () => {
           className="relative order-2 lg:order-1"
         >
           <div className="rounded-[2rem] overflow-hidden shadow-[0_16px_50px_rgba(45,51,42,0.1)]">
-            <img src={IMAGES.portrait} alt={CLINIC.doctor} className="w-full aspect-[3/4] object-cover object-center" />
+            <img src={IMAGES.portrait} alt={CLINIC.doctor} className="block w-full h-auto max-h-[640px] object-contain object-center bg-[#F5F2EA]" />
           </div>
           <div className="absolute -top-5 -right-3 sm:right-6 bg-[#8B957E] text-[#FDFBF7] rounded-2xl px-6 py-4 shadow-lg">
             <p className="font-serif-display text-xl">{CLINIC.doctor}</p>
