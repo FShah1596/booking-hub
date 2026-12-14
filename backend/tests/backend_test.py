@@ -65,7 +65,7 @@ def booking_payload(**overrides):
         "name": "Test Patient",
         "email": "patient@example.com",
         "phone": "+91 99999 00000",
-        "service": "Sports Rehabilitation",
+        "service": "Low back pain",
         "preferred_date": "2026-12-20",
         "preferred_time": "10:00 AM",
         "mode": "In-clinic",
@@ -97,6 +97,24 @@ def test_booking_rejects_invalid_email(api):
     response = client.post("/api/bookings", json=booking_payload(email="not-an-email"))
     assert response.status_code == 422
 
+
+
+def test_booking_rejects_service_not_in_dropdown(api):
+    client, _, _ = api
+    response = client.post("/api/bookings", json=booking_payload(service="Made-up service"))
+    assert response.status_code == 422
+
+
+def test_booking_rejects_time_not_in_dropdown(api):
+    client, _, _ = api
+    response = client.post("/api/bookings", json=booking_payload(preferred_time="9:30 AM"))
+    assert response.status_code == 422
+
+
+def test_booking_rejects_invalid_calendar_date(api):
+    client, _, _ = api
+    response = client.post("/api/bookings", json=booking_payload(preferred_date="2026-02-30"))
+    assert response.status_code == 422
 
 def test_booking_rejects_oversized_fields(api):
     client, _, _ = api
