@@ -192,8 +192,13 @@ def test_booking_endpoint_is_rate_limited(api):
     assert codes[:6] == [200] * 6 and codes[6] == 429
 
 
-def test_contact_endpoint_is_rate_limited(api):
+def test_contact_endpoint_is_rate_limited(api, monkeypatch):
     client, _, _ = api
+
+    async def successful_send(*args, **kwargs):
+        return True
+
+    monkeypatch.setattr(server, "_send", successful_send)
     body = {"name": "V", "email": "v@example.com", "message": "hi"}
     codes = [client.post("/api/contact", json=body).status_code for _ in range(6)]
     assert codes[:5] == [200] * 5 and codes[5] == 429
